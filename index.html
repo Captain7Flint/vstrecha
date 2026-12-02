@@ -54,7 +54,7 @@ button { font:inherit; border:0; cursor:pointer; }
   function rs() { W = innerWidth; H = innerHeight; cv.width = W * dp; cv.height = H * dp; x.setTransform(dp, 0, 0, dp, 0, 0); st = []; for (k = 0; k < 110; k++) st.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + .3, p: Math.random() * 6.28 }); }
   addEventListener("resize", rs); rs();
   (function fr() { x.clearRect(0, 0, W, H); for (var i = 0; i < st.length; i++) { var s = st[i]; s.p += .03; x.globalAlpha = .3 + .35 * Math.sin(s.p); x.fillStyle = "#cfe0ff"; x.fillRect(s.x, s.y, s.r, s.r); } requestAnimationFrame(fr); })();
-  var no = document.getElementById("no"), mm = document.getElementById("mm"), n = 0, msgs = ["Не получится 🙃", "Ну пожалуйста", "Всё равно придётся согласиться", "Сдавайся :)"];
+  var no = document.getElementById("no"), mm = document.getElementById("mm"), n = 0, msgs = ["Не получится 🙃", "Подумай ещё раз", "Всё равно придётся согласиться", "Сдавайся :)"];
   function dodge(e) { if (e) e.preventDefault(); n++; var dx = (Math.random() - .5) * 150, dy = (Math.random() - .5) * 90; no.style.transform = "translate(" + dx + "px," + dy + "px)"; mm.textContent = msgs[Math.min(n - 1, msgs.length - 1)]; }
   no.addEventListener("touchstart", dodge, { passive: false }); no.addEventListener("mouseenter", dodge); no.addEventListener("click", dodge);
   document.getElementById("yes").addEventListener("click", function () {
