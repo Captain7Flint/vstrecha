@@ -24,8 +24,9 @@ canvas { position:fixed; top:0; left:0; width:100%; height:100%; }
 .card.out { opacity:0; transform:scale(.96); }
 @keyframes in { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
 .k { font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
-.t { margin:18px 0 12px; font-size:24px; line-height:1.2; font-weight:600; text-shadow:0 0 22px rgba(255,200,87,.25); }
+.t { margin:16px 0 12px; font-size:23px; line-height:1.2; font-weight:600; text-shadow:0 0 22px rgba(255,200,87,.25); }
 .s { color:var(--muted); font-size:15px; line-height:1.5; margin:0 0 30px; }
+.pl { display:block; margin:0 auto 14px; }
 .sp { width:46px; height:2px; margin:0 auto 22px; background:linear-gradient(90deg,transparent,var(--accent),transparent); }
 button { font:inherit; border:0; cursor:pointer; }
 .yes { width:100%; padding:15px 18px; border-radius:14px; background:var(--accent); color:#1b1400; font-weight:600; font-size:16px; box-shadow:0 0 26px rgba(255,200,87,.3); }
@@ -41,19 +42,21 @@ button { font:inherit; border:0; cursor:pointer; }
 <body>
 <canvas id="c"></canvas>
 <div class="wrap"><div class="card" id="card">
-  <div class="k">Официальное приглашение</div>
+  <svg class="pl" viewBox="0 0 80 40" width="64" height="32" aria-hidden="true"><ellipse cx="40" cy="20" rx="36" ry="7" fill="none" stroke="#ffc857" stroke-opacity=".55" stroke-width="1.2" transform="rotate(-14 40 20)"/><circle cx="40" cy="20" r="11" fill="#12203f" stroke="#ffc857" stroke-opacity=".8" stroke-width="1.2"/><path d="M12 25 Q40 14 68 15" fill="none" stroke="#ffc857" stroke-opacity=".55" stroke-width="1.2" transform="rotate(-14 40 20)"/></svg>
+  <div class="k">Межгалактическое приглашение</div>
   <div class="t">Одна интересная девушка приглашена на одну интересную встречу</div>
   <div class="sp"></div>
   <dl class="dt">
     <div><dt>Дата и время</dt><dd>указаны на таймере</dd></div>
-    <div><dt>Место</dt><dd>сохраняется в тайне</dd></div>
-    <div><dt>Количество участников</dt><dd>2</dd></div>
+    <div><dt>Координаты</dt><dd>засекречены</dd></div>
+    <div><dt>Экипаж</dt><dd>2 человека</dd></div>
+    <div><dt>Полотенце</dt><dd>по желанию</dd></div>
   </dl>
-  <p class="s">Просим подтвердить своё участие.</p>
+  <p class="s">Паника не предусмотрена.<br>Просим подтвердить участие.</p>
   <button class="yes" id="yes" type="button">Принять приглашение</button>
   <div><button class="no" id="no" type="button">Подумать…</button></div>
   <div class="mm" id="mm"></div>
-  <div class="sg">С уважением, организатор</div>
+  <div class="sg">Организатор: человек.<br>Три закона робототехники соблюдены.</div>
 </div></div>
 <script>
 (function () {
@@ -65,7 +68,7 @@ button { font:inherit; border:0; cursor:pointer; }
   function rs() { W = innerWidth; H = innerHeight; cv.width = W * dp; cv.height = H * dp; x.setTransform(dp, 0, 0, dp, 0, 0); st = []; for (k = 0; k < 110; k++) st.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + .3, p: Math.random() * 6.28 }); }
   addEventListener("resize", rs); rs();
   (function fr() { x.clearRect(0, 0, W, H); for (var i = 0; i < st.length; i++) { var s = st[i]; s.p += .03; x.globalAlpha = .3 + .35 * Math.sin(s.p); x.fillStyle = "#cfe0ff"; x.fillRect(s.x, s.y, s.r, s.r); } requestAnimationFrame(fr); })();
-  var no = document.getElementById("no"), mm = document.getElementById("mm"), n = 0, msgs = ["Не получится 🙃", "Подумай ещё раз", "Всё равно придётся согласиться", "Сдавайся :)"];
+  var no = document.getElementById("no"), mm = document.getElementById("mm"), n = 0, msgs = ["Не получится 🙃", "Подумай ещё раз", "Курс уже проложен", "Сдавайся :)"];
   function dodge(e) { if (e) e.preventDefault(); n++; var dx = (Math.random() - .5) * 150, dy = (Math.random() - .5) * 90; no.style.transform = "translate(" + dx + "px," + dy + "px)"; mm.textContent = msgs[Math.min(n - 1, msgs.length - 1)]; }
   no.addEventListener("touchstart", dodge, { passive: false }); no.addEventListener("mouseenter", dodge); no.addEventListener("click", dodge);
   document.getElementById("yes").addEventListener("click", function () {
