@@ -1,7 +1,7 @@
 {
   "name": "Одна интересная встреча",
   "short_name": "Встреча",
-  "start_url": "./index.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#070b16",
