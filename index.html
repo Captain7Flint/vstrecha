@@ -1,82 +1,32 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Приглашение</title>
-<meta name="theme-color" content="#070b16">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Встреча">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Технические работы</title>
+<meta name="theme-color" content="#050912">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root { --bg:#070b16; --text:#e8edf8; --muted:#8d9bb8; --accent:#ffc857; --line:#22304f; color-scheme:dark;
-  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
-* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html,body { margin:0; min-height:100%; background:var(--bg); color:var(--text); font-family:var(--ui); overflow-x:hidden; }
-canvas { position:fixed; top:0; left:0; width:100%; height:100%; }
-.wrap { position:relative; min-height:100%; display:flex; align-items:center; justify-content:center; padding:24px; }
-.card { width:100%; max-width:380px; text-align:center; padding:34px 24px 28px; border:1px solid var(--line); border-radius:22px;
-  background:linear-gradient(180deg,rgba(18,32,63,.75),rgba(10,16,32,.85)); box-shadow:0 0 60px rgba(255,200,87,.07); position:relative; min-height:420px;
-  animation:in .9s ease both; transition:opacity .6s, transform .6s; }
-.card.out { opacity:0; transform:scale(.96); }
-@keyframes in { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
-.k { font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
-.t { margin:16px 0 12px; font-size:23px; line-height:1.2; font-weight:600; text-shadow:0 0 22px rgba(255,200,87,.25); }
-.s { color:var(--muted); font-size:15px; line-height:1.5; margin:0 0 30px; }
-.pl { display:block; margin:0 auto 14px; }
-.sp { width:46px; height:2px; margin:0 auto 22px; background:linear-gradient(90deg,transparent,var(--accent),transparent); }
-button { font:inherit; border:0; cursor:pointer; }
-.yes { width:100%; padding:15px 18px; border-radius:14px; background:var(--accent); color:#1b1400; font-weight:600; font-size:16px; box-shadow:0 0 26px rgba(255,200,87,.3); }
-.no { position:relative; margin-top:16px; background:none; color:var(--muted); font-size:14px; padding:10px 14px; opacity:.8; transition:transform .25s; }
-.dt { margin:0 0 20px; text-align:left; border-top:1px solid var(--line); }
-.dt div { display:flex; justify-content:space-between; gap:12px; padding:10px 2px; border-bottom:1px solid var(--line); font-size:13px; }
-.dt dt { color:var(--muted); } .dt dd { margin:0; text-align:right; color:var(--text); }
-.sg { margin-top:18px; font-size:12px; color:var(--muted); font-style:italic; opacity:.7; }
-.s { margin-bottom:22px !important; font-size:14px !important; }
-.mm { margin-top:6px; min-height:18px; font-size:12px; color:var(--muted); opacity:.7; }
+html,body{margin:0;height:100%;background:#050912;color:#e8eefc;font-family:system-ui,'DejaVu Sans',sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.w{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center;box-sizing:border-box}
+.tape{width:calc(100% + 44px);height:26px;margin:0 -22px;background:repeating-linear-gradient(-45deg,#ffc857 0 22px,#1a1405 22px 44px);opacity:.92;transform:rotate(-2deg)}
+.st{font-size:128px;line-height:1;margin:34px 0 6px;filter:drop-shadow(0 0 22px rgba(120,160,255,.45));background:radial-gradient(circle,#1a2748 0,#0f1730 70%);border:3px solid #e8eefc;border-radius:50%;width:190px;height:190px;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);box-shadow:0 0 0 6px rgba(232,238,252,.12)}
+h1{font-size:24px;font-weight:600;line-height:1.35;margin:22px 0 10px;letter-spacing:.02em}
+.sub{font-size:15px;line-height:1.55;color:#9fb0d6;max-width:340px}
+.bar{width:260px;height:10px;border-radius:6px;background:#16203a;margin:26px 0 8px;overflow:hidden;border:1px solid #22304f}
+.bar i{display:block;height:100%;width:73%;background:linear-gradient(90deg,#6f9bff,#ffc857);animation:p 3s ease-in-out infinite alternate}
+@keyframes p{from{width:68%}to{width:77%}}
+.pc{font-size:12px;color:#6f7ea3;letter-spacing:.2em;text-transform:uppercase}
 </style>
-</head>
-<body>
 <canvas id="c"></canvas>
-<div class="wrap"><div class="card" id="card">
-  <svg class="pl" viewBox="0 0 80 40" width="64" height="32" aria-hidden="true"><ellipse cx="40" cy="20" rx="36" ry="7" fill="none" stroke="#ffc857" stroke-opacity=".55" stroke-width="1.2" transform="rotate(-14 40 20)"/><circle cx="40" cy="20" r="11" fill="#12203f" stroke="#ffc857" stroke-opacity=".8" stroke-width="1.2"/><path d="M12 25 Q40 14 68 15" fill="none" stroke="#ffc857" stroke-opacity=".55" stroke-width="1.2" transform="rotate(-14 40 20)"/></svg>
-  <div class="k">Межгалактическое приглашение</div>
-  <div class="t">Одна интересная девушка приглашена на одну интересную встречу</div>
-  <div class="sp"></div>
-  <dl class="dt">
-    <div><dt>Дата и время</dt><dd>указаны на таймере</dd></div>
-    <div><dt>Координаты</dt><dd>засекречены</dd></div>
-    <div><dt>Экипаж</dt><dd>2 человека</dd></div>
-  </dl>
-  <p class="s">Паника не предусмотрена.<br>Просим подтвердить участие.</p>
-  <button class="yes" id="yes" type="button">Принять приглашение</button>
-  <div><button class="no" id="no" type="button">Подумать…</button></div>
-  <div class="mm" id="mm"></div>
-  <div class="sg">Организатор: человек.<br>Три закона робототехники соблюдены.</div>
-</div></div>
+<div class="w"><div class="tape"></div>
+<div class="st">🙈</div>
+<h1>Ведутся технические работы<br>по мотивационным работам</h1>
+<div class="sub">Просто не переживай и спокойно работай над проектами. Всё остальное подождёт, у тебя всё получится.</div>
+<div class="bar"><i></i></div><div class="pc">мотивация загружается…</div>
+<div class="tape" style="margin-top:34px;transform:rotate(1.5deg)"></div></div>
 <script>
-(function () {
-  var APP = "app.html";
-  var sa = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
-  var seen = false; try { seen = localStorage.getItem("ok") === "1"; } catch (e) {}
-  if ((sa || seen) && !/stay/.test(location.hash)) { location.replace(APP + location.hash); return; }
-  var cv = document.getElementById("c"), x = cv.getContext("2d"), W, H, st = [], dp = Math.min(window.devicePixelRatio || 1, 2), k;
-  function rs() { W = innerWidth; H = innerHeight; cv.width = W * dp; cv.height = H * dp; x.setTransform(dp, 0, 0, dp, 0, 0); st = []; for (k = 0; k < 110; k++) st.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + .3, p: Math.random() * 6.28 }); }
-  addEventListener("resize", rs); rs();
-  (function fr() { x.clearRect(0, 0, W, H); for (var i = 0; i < st.length; i++) { var s = st[i]; s.p += .03; x.globalAlpha = .3 + .35 * Math.sin(s.p); x.fillStyle = "#cfe0ff"; x.fillRect(s.x, s.y, s.r, s.r); } requestAnimationFrame(fr); })();
-  var no = document.getElementById("no"), mm = document.getElementById("mm"), n = 0, msgs = ["Не получится 🙃", "Подумай ещё раз", "Курс уже проложен", "Сдавайся :)"];
-  function dodge(e) { if (e) e.preventDefault(); n++; var dx = (Math.random() - .5) * 150, dy = (Math.random() - .5) * 90; no.style.transform = "translate(" + dx + "px," + dy + "px)"; mm.textContent = msgs[Math.min(n - 1, msgs.length - 1)]; }
-  no.addEventListener("touchstart", dodge, { passive: false }); no.addEventListener("mouseenter", dodge); no.addEventListener("click", dodge);
-  document.getElementById("yes").addEventListener("click", function () {
-    try { localStorage.setItem("ok", "1"); } catch (e) {}
-    document.getElementById("card").className = "card out";
-    setTimeout(function () { location.href = APP + location.hash.replace(/stay/, ""); }, 600);
-  });
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
-})();
+var c=document.getElementById('c'),x=c.getContext('2d'),W,H,S=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<140;i++)S.push([Math.random(),Math.random(),Math.random()*1.4+.3,Math.random()*6]);
+(function f(t){x.clearRect(0,0,W,H);S.forEach(function(s){x.globalAlpha=.35+.55*Math.abs(Math.sin(t/1200+s[3]));x.fillStyle='#cfe0ff';x.beginPath();x.arc(s[0]*W,s[1]*H,s[2],0,7);x.fill()});requestAnimationFrame(f)})(0);
 </script>
-</body>
-</html>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
