@@ -42,9 +42,41 @@ body{margin:0;min-height:100vh;padding:24px 12px 40px;background-color:#0d0820;b
 .eyes i{display:block;width:16px;height:20px;background:#e8fff4;border-radius:6px;box-shadow:0 0 6px #9fffd5;animation:look 4s ease-in-out infinite,blink 4s steps(1) infinite}
 @keyframes look{0%,15%{translate:0 0}25%,45%{translate:-7px 0}55%,75%{translate:7px 0}85%,100%{translate:0 0}}
 @keyframes blink{0%,49%{scale:1 1}50%,53%{scale:1 .12}54%,100%{scale:1 1}}
+html,body{overflow-x:clip}
+.floor{position:relative;height:120px;margin:28px calc(50% - 50vw) -40px;width:100vw;overflow:hidden;border-top:2px solid #3b3b7a;background:linear-gradient(#120b26,#1b1238)}
+.floor::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#24184a 0 46px,#1f1540 46px 48px)}
+.mug{position:absolute;left:24px;bottom:22px;z-index:2;background:none;border:none;padding:0;cursor:pointer;transform-origin:100% 100%;transition:transform .45s cubic-bezier(.5,-0.3,.7,1),opacity 3s,left 1.4s linear;-webkit-tap-highlight-color:transparent}
+.mug svg{display:block}
+.mug.tip{transform:rotate(90deg)}
+.mug.gone{opacity:0}
+.steam{position:absolute;left:6px;top:-18px;display:flex;gap:5px}
+.steam i{width:3px;height:12px;background:#ffffff55;border-radius:2px;animation:steam 2s ease-in-out infinite}
+.steam i:nth-child(2){animation-delay:.6s}.steam i:nth-child(3){animation-delay:1.2s}
+@keyframes steam{0%{opacity:0;translate:0 6px}40%{opacity:1}100%{opacity:0;translate:2px -8px}}
+.mug.tip .steam,.mug.cold .steam{display:none}
+.puddle{position:absolute;left:96px;bottom:20px;z-index:1;width:0;height:9px;border-radius:50%;background:#6b3a1e;box-shadow:inset 0 2px 0 #8a5230;transition:width 1.3s ease-out,opacity 3s}
+.puddle.wet{width:110px}
+.puddle.gone{opacity:0}
+.cat{position:absolute;bottom:20px;left:0;z-index:3;transition:left linear;filter:drop-shadow(0 0 1px #cdb6e6)}
+.catimg svg{display:block}
+.cat.right .catimg{transform:scaleX(-1)}
+.cat.walk .catimg{animation:bob .3s steps(2) infinite}
+.cat.walk .la{animation:leg .3s steps(1) infinite}
+.cat.walk .lb{animation:leg .3s steps(1) infinite .15s}
+@keyframes leg{50%{transform:translateY(-1px)}}
+@keyframes bob{50%{translate:0 -1px}}
+.cat .tongue{opacity:0}
+.cat.lap .head{animation:lap .45s steps(2) infinite}
+.cat.lap .tongue{opacity:1}
+@keyframes lap{50%{transform:translateY(1px)}}
+.cat.lap .tail{animation:wag 1.2s ease-in-out infinite;transform-origin:18px 7px;transform-box:view-box}
+@keyframes wag{50%{transform:rotate(12deg)}}
+.purr{position:absolute;left:4px;top:-20px;font-size:11px;color:#cdb6e6;white-space:nowrap;opacity:0;transition:opacity .3s}
+.purr.on{opacity:1;animation:purr 1s ease-in-out infinite}
+@keyframes purr{50%{translate:0 -3px}}
 footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:#cdb6e6;text-align:center}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.glit,.met,.spark,.eyes i{animation:none}.spark{opacity:0}.glit{color:#ffb3dd;background:none}}
+@media (prefers-reduced-motion:reduce){.steam i,.purr.on,.met,.spark,.eyes i{animation:none}.spark{opacity:0}.glit{color:#ffb3dd;background:none}}
 </style>
 </head>
 <body>
@@ -107,6 +139,25 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1
 <footer>
 <div>Блёстки предоставлены 2007 годом · Посетитель №<span id="visits">000001</span></div>
 </footer>
+<section class="floor" id="floor" aria-label="Кружка кофе">
+<button class="mug" id="mug" aria-label="Кружка кофе, нажми"><svg viewBox="0 0 12 13" width="36" height="39" shape-rendering="crispEdges" aria-hidden="true">
+<rect x="0" y="2" width="10" height="1" fill="#2a0f3a"/><rect x="0" y="3" width="1" height="9" fill="#2a0f3a"/><rect x="9" y="3" width="1" height="9" fill="#2a0f3a"/><rect x="1" y="12" width="8" height="1" fill="#2a0f3a"/>
+<rect x="1" y="3" width="8" height="9" fill="#ffe3f3"/><rect x="1" y="3" width="8" height="1" fill="#6b3a1e"/>
+<rect x="10" y="5" width="2" height="1" fill="#2a0f3a"/><rect x="11" y="6" width="1" height="3" fill="#2a0f3a"/><rect x="10" y="9" width="2" height="1" fill="#2a0f3a"/>
+<rect x="3" y="6" width="1" height="1" fill="#ff7eb6"/><rect x="6" y="6" width="1" height="1" fill="#ff7eb6"/><rect x="3" y="7" width="4" height="1" fill="#ff7eb6"/><rect x="4" y="8" width="2" height="1" fill="#ff7eb6"/>
+</svg><span class="steam"><i></i><i></i><i></i></span></button>
+<div class="puddle" id="puddle"></div>
+<div class="cat" id="cat" hidden><div class="purr" id="purr"></div><div class="catimg"><svg viewBox="0 0 22 14" width="66" height="42" shape-rendering="crispEdges" aria-hidden="true">
+<g fill="#141018">
+<rect x="6" y="6" width="12" height="5"/>
+<g class="tail"><rect x="18" y="5" width="1" height="2"/><rect x="19" y="3" width="1" height="3"/><rect x="20" y="1" width="1" height="3"/></g>
+<g class="la"><rect x="7" y="11" width="2" height="3"/><rect x="14" y="11" width="2" height="3"/></g>
+<g class="lb"><rect x="10" y="11" width="2" height="3"/><rect x="16" y="11" width="2" height="3"/></g>
+<g class="head"><rect x="1" y="3" width="6" height="5"/><rect x="1" y="2" width="2" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="2" width="2" height="1"/><rect x="6" y="1" width="1" height="1"/>
+<rect x="2" y="4" width="1" height="1" fill="#ffe066"/><rect x="5" y="4" width="1" height="1" fill="#ffe066"/><rect x="1" y="6" width="1" height="1" fill="#ff9ad5"/>
+<rect class="tongue" x="0" y="7" width="1" height="1" fill="#ff7eb6"/></g>
+</g></svg></div></div>
+</section>
 <div class="toast" id="toast" hidden role="status"></div>
 </div>
 
@@ -216,7 +267,7 @@ var STICKERS = {
   // Тап по звёздному фону: вспышка звезды в месте нажатия
   var COLORS = ["#fff3a8", "#ff9ad5", "#9fd8ff", "#ffffff"], stars = 0;
   document.addEventListener("pointerdown", function (e) {
-    if (e.target.closest("button, a, p, input, #toast, #bday")) return;
+    if (e.target.closest("button, a, p, input, #toast, #bday, #floor")) return;
     var s = document.createElement("span");
     s.className = "spark"; s.textContent = "\u2726";
     s.style.left = e.pageX + "px"; s.style.top = e.pageY + "px";
@@ -229,6 +280,47 @@ var STICKERS = {
       setTimeout(function () { tt.hidden = true; }, 4500);
     }
   });
+
+  // Кружка кофе: падает, кот лакает и мурчит, кофе тает, кот выталкивает новую кружку
+  (function () {
+    var mug = $("mug"), pud = $("puddle"), cat = $("cat"), purr = $("purr"), floor = $("floor"), busy = false;
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var place = function (x, ms) { cat.style.transitionDuration = (ms || 0) + "ms"; cat.style.left = x + "px"; };
+    mug.onclick = function () {
+      if (busy) return; busy = true;
+      var W = floor.clientWidth, purrs = ["мрр", "мррр", "мрррр"], pi = 0, pt;
+      mug.classList.add("tip");
+      wait(350).then(function () {
+        pud.classList.remove("gone"); pud.classList.add("wet");
+        cat.className = "cat walk"; place(W + 10, 0); cat.hidden = false;
+        return wait(900);
+      }).then(function () {
+        place(160, 3200); return wait(3200);
+      }).then(function () {
+        cat.className = "cat lap"; purr.classList.add("on");
+        pt = setInterval(function () { purr.textContent = purrs[pi++ % purrs.length]; }, 700); purr.textContent = "мрр";
+        return wait(4200);
+      }).then(function () {
+        clearInterval(pt); purr.classList.remove("on");
+        cat.className = "cat walk right"; place(W + 10, 2800);
+        pud.classList.add("gone"); mug.classList.add("gone");
+        return wait(3200);
+      }).then(function () {
+        cat.hidden = true; pud.classList.remove("wet");
+        mug.style.transition = "none"; mug.classList.remove("tip"); mug.classList.add("cold");
+        mug.style.left = "-60px"; void mug.offsetWidth;
+        mug.style.transition = ""; mug.classList.remove("gone");
+        cat.className = "cat walk right"; place(-130, 0); cat.hidden = false;
+        return wait(300);
+      }).then(function () {
+        place(-42, 1400); mug.style.left = "24px"; return wait(1500);
+      }).then(function () {
+        cat.className = "cat walk"; place(-130, 900); return wait(950);
+      }).then(function () {
+        cat.hidden = true; mug.classList.remove("cold"); busy = false;
+      });
+    };
+  })();
 
   $("closeSecret").onclick = function () { $("secret").hidden = true; };
 
