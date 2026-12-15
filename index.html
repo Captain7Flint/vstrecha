@@ -35,6 +35,9 @@ body{margin:0;min-height:100vh;padding:24px 12px 40px;background-color:#0d0820;b
 .spark{position:absolute;pointer-events:none;font-size:22px;line-height:1;translate:-50% -50%;animation:spark .9s ease-out forwards;text-shadow:0 0 8px currentColor;z-index:5}
 @keyframes spark{0%{opacity:0;scale:.3;rotate:0deg}25%{opacity:1;scale:1.3}100%{opacity:0;scale:.6;rotate:160deg;translate:-50% -160%}}
 .toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;max-width:90vw;background:#1d1a10;border:2px solid #fff3a8;border-radius:10px;padding:10px 14px;font-size:13px;color:#fff3a8;z-index:10;text-align:center}
+.arr{background:none;border:2px solid #3b3b7a;border-radius:22px;color:#cfe9ff;min-width:44px;min-height:44px;font-size:14px;cursor:pointer}
+.arr:active{background:#1d1d48}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#3b3b7a}.dots i.on{background:#9fd8ff}
 footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:#cdb6e6;text-align:center}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.glit,.met,.spark{animation:none}.spark{opacity:0}.glit{color:#ffb3dd;background:none}}
@@ -64,9 +67,14 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1
 <button class="pbtn" id="closeSecret" style="align-self:flex-start">Закрыть</button>
 </section>
 
-<section class="card blue" id="bday" style="align-items:center">
-<div style="font-size:13px;color:#cfe9ff">До твоего дня рождения</div>
+<section class="card blue" id="bday" style="align-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%">
+<button class="arr" id="cdPrev" aria-label="Предыдущий таймер">&#9664;</button>
+<div id="cdLabel" style="font-size:13px;color:#cfe9ff;text-align:center"></div>
+<button class="arr" id="cdNext" aria-label="Следующий таймер">&#9654;</button>
+</div>
 <div class="glit" id="cd" style="font-family:'Press Start 2P',monospace;font-size:22px;line-height:1.4;text-align:center"></div>
+<div class="dots" id="cdDots" aria-hidden="true"></div>
 </section>
 
 <section class="card">
@@ -99,7 +107,11 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1
 
 <script>
 // ===== Настройки: меняй только здесь =====
-var BIRTHDAY = "21.01";    // её день рождения как ДД.ММ, например "05.03". Пусто: таймер скрыт
+var TIMERS = [   // таймеры в одном блоке: дата ДД.ММ; пустая дата — таймер скрыт. По умолчанию показан ближайший
+  { label: "До Нового года", date: "01.01", done: "С Новым годом!" },
+  { label: "До твоего дня рождения", date: "21.01", done: "С днём рождения!" },
+  { label: "До дня рождения Макса", date: "18.02", done: "У Макса сегодня день рождения!" }
+];
 var STATUS = "";      // строка под заголовком, например "Статус: сдаю проекты, но улыбаюсь". Пусто: скрыта
 var SECRET = "Ты нашла секрет. Значит, ты замечаешь мелочи, и это одна из причин, почему ты такая интересная девушка 🙃";
 var STAR_WISH = "Ты зажгла 10 звёзд. Одно желание засчитано, исполняет Макс.";  // через 10 тапов по звёздам; пусто — без сообщения
@@ -121,21 +133,43 @@ var STICKERS = {
   var $ = function (id) { return document.getElementById(id); };
   if (STATUS) $("status").textContent = STATUS; else $("status").hidden = true;
 
-  var m = BIRTHDAY.match(/^(\d{1,2})\.(\d{1,2})$/);
-  if (!m) $("bday").hidden = true;
+  var p = function (n) { return (n < 10 ? "0" : "") + n; };
+  var nextDate = function (dm, now) {   // ближайшая дата; весь сам день считается «сегодня»
+    var t = new Date(now.getFullYear(), dm[1] - 1, dm[0]);
+    if (now >= new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1)) t = new Date(now.getFullYear() + 1, dm[1] - 1, dm[0]);
+    return t;
+  };
+  var timers = TIMERS.map(function (x) {
+    var m = String(x.date || "").match(/^(\d{1,2})\.(\d{1,2})$/);
+    return m ? { label: x.label, done: x.done, dm: [+m[1], +m[2]] } : null;
+  }).filter(Boolean);
+  if (!timers.length) $("bday").hidden = true;
   else {
-    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    var now0 = new Date(), cur = 0;
+    timers.forEach(function (x, i) { if (nextDate(x.dm, now0) < nextDate(timers[cur].dm, now0)) cur = i; });
+    timers.forEach(function () { $("cdDots").appendChild(document.createElement("i")); });
+    if (timers.length < 2) { $("cdPrev").hidden = true; $("cdNext").hidden = true; $("cdDots").hidden = true; }
     var tick = function () {
-      var now = new Date();
-      var t = new Date(now.getFullYear(), +m[2] - 1, +m[1]);
-      if (now >= new Date(t.getTime() + 86400000)) t = new Date(now.getFullYear() + 1, +m[2] - 1, +m[1]);
-      if (now >= t) { $("cd").textContent = "С днём рождения!"; return; }
+      var x = timers[cur], now = new Date(), t = nextDate(x.dm, now);
+      $("cdLabel").textContent = x.label;
+      Array.prototype.forEach.call($("cdDots").children, function (d, i) { d.className = i === cur ? "on" : ""; });
+      if (now >= t) { $("cd").textContent = x.done; return; }
       var diff = t - now;
       var d = Math.floor(diff / 86400000); diff -= d * 86400000;
       var h = Math.floor(diff / 3600000); diff -= h * 3600000;
       var mi = Math.floor(diff / 60000); diff -= mi * 60000;
       $("cd").textContent = d + "д " + p(h) + ":" + p(mi) + ":" + p(Math.floor(diff / 1000));
     };
+    var go = function (step) { cur = (cur + step + timers.length) % timers.length; tick(); };
+    $("cdPrev").onclick = function () { go(-1); };
+    $("cdNext").onclick = function () { go(1); };
+    var sx = null;
+    $("bday").addEventListener("pointerdown", function (e) { sx = e.clientX; });
+    $("bday").addEventListener("pointerup", function (e) {
+      if (sx === null || timers.length < 2) return;
+      var dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    });
     tick(); setInterval(tick, 1000);
   }
 
@@ -161,7 +195,7 @@ var STICKERS = {
   // Тап по звёздному фону: вспышка звезды в месте нажатия
   var COLORS = ["#fff3a8", "#ff9ad5", "#9fd8ff", "#ffffff"], stars = 0;
   document.addEventListener("pointerdown", function (e) {
-    if (e.target.closest("button, a, p, input, #toast")) return;
+    if (e.target.closest("button, a, p, input, #toast, #bday")) return;
     var s = document.createElement("span");
     s.className = "spark"; s.textContent = "\u2726";
     s.style.left = e.pageX + "px"; s.style.top = e.pageY + "px";
