@@ -188,10 +188,7 @@ var STICKERS = {
     };
   });
 
-  try {
-    var v = +(localStorage.getItem("visits") || 0) + 1; localStorage.setItem("visits", v);
-    $("visits").textContent = String(v).padStart(6, "0");
-  } catch (e) {}
+  // Счётчик посетителей: она всегда посетитель №1
 })();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
