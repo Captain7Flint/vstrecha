@@ -57,7 +57,7 @@ html,body{overflow-x:clip}
 .puddle{position:absolute;left:96px;bottom:20px;z-index:1;width:0;height:9px;border-radius:50%;background:#6b3a1e;box-shadow:inset 0 2px 0 #8a5230;transition:width 1.3s ease-out,opacity 3s}
 .puddle.wet{width:110px}
 .puddle.gone{opacity:0}
-.cat{position:absolute;bottom:20px;left:0;z-index:3;transition:left linear;filter:drop-shadow(0 0 1px #cdb6e6)}
+.cat{position:absolute;bottom:20px;left:0;z-index:3;transition:left linear;filter:drop-shadow(0 0 2px #ff9f4366)}
 .catimg svg{display:block}
 .cat.right .catimg{transform:scaleX(-1)}
 .cat.walk .catimg{animation:bob .3s steps(2) infinite}
@@ -69,7 +69,7 @@ html,body{overflow-x:clip}
 .cat.lap .head{animation:lap .45s steps(2) infinite}
 .cat.lap .tongue{opacity:1}
 @keyframes lap{50%{transform:translateY(1px)}}
-.cat.lap .tail{animation:wag 1.2s ease-in-out infinite;transform-origin:18px 7px;transform-box:view-box}
+.cat.lap .tail{animation:wag 1.2s ease-in-out infinite;transform-origin:20px 9px;transform-box:view-box}
 @keyframes wag{50%{transform:rotate(12deg)}}
 .purr{position:absolute;left:4px;top:-20px;font-size:11px;color:#cdb6e6;white-space:nowrap;opacity:0;transition:opacity .3s}
 .purr.on{opacity:1;animation:purr 1s ease-in-out infinite}
@@ -147,16 +147,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1
 <rect x="3" y="5" width="1" height="1" fill="#ff7eb6"/><rect x="5" y="5" width="1" height="1" fill="#ff7eb6"/><rect x="2" y="6" width="5" height="1" fill="#ff7eb6"/><rect x="3" y="7" width="3" height="1" fill="#ff7eb6"/><rect x="4" y="8" width="1" height="1" fill="#ff7eb6"/>
 </svg><span class="steam"><i></i><i></i><i></i></span></button>
 <div class="puddle" id="puddle"></div>
-<div class="cat" id="cat" hidden><div class="purr" id="purr"></div><div class="catimg"><svg viewBox="0 0 22 14" width="66" height="42" shape-rendering="crispEdges" aria-hidden="true">
-<g fill="#141018">
-<rect x="6" y="6" width="12" height="5"/>
-<g class="tail"><rect x="18" y="5" width="1" height="2"/><rect x="19" y="3" width="1" height="3"/><rect x="20" y="1" width="1" height="3"/></g>
-<g class="la"><rect x="7" y="11" width="2" height="3"/><rect x="14" y="11" width="2" height="3"/></g>
-<g class="lb"><rect x="10" y="11" width="2" height="3"/><rect x="16" y="11" width="2" height="3"/></g>
-<g class="head"><rect x="1" y="3" width="6" height="5"/><rect x="1" y="2" width="2" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="2" width="2" height="1"/><rect x="6" y="1" width="1" height="1"/>
-<rect x="2" y="4" width="1" height="1" fill="#ffe066"/><rect x="5" y="4" width="1" height="1" fill="#ffe066"/><rect x="1" y="6" width="1" height="1" fill="#ff9ad5"/>
-<rect class="tongue" x="0" y="7" width="1" height="1" fill="#ff7eb6"/></g>
-</g></svg></div></div>
+<div class="cat" id="cat" hidden><div class="purr" id="purr"></div><div class="catimg"><svg viewBox="0 0 24 16" width="72" height="48" shape-rendering="crispEdges" aria-hidden="true"><g fill="#ff9f43"><rect x="8" y="7" width="12" height="5"/><rect x="9" y="8" width="2" height="4" fill="#ffe6c7"/><rect x="13" y="7" width="1" height="2" fill="#e0772a"/><rect x="16" y="7" width="1" height="2" fill="#e0772a"/><g class="tail"><rect x="19" y="8" width="2" height="2"/><rect x="20" y="5" width="2" height="3"/><rect x="21" y="3" width="2" height="2"/><rect x="22" y="3" width="1" height="1" fill="#ffe6c7"/><rect x="20" y="6" width="1" height="1" fill="#e0772a"/></g><g class="la"><rect x="9" y="12" width="2" height="3"/><rect x="15" y="12" width="2" height="3"/><rect x="9" y="14" width="2" height="1" fill="#ffe6c7"/><rect x="15" y="14" width="2" height="1" fill="#ffe6c7"/></g><g class="lb"><rect x="12" y="12" width="2" height="3"/><rect x="17" y="12" width="2" height="3"/><rect x="12" y="14" width="2" height="1" fill="#ffe6c7"/><rect x="17" y="14" width="2" height="1" fill="#ffe6c7"/></g><g class="head"><rect x="2" y="3" width="7" height="6"/><rect x="1" y="4" width="9" height="4"/><rect x="2" y="1" width="1" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="3" y="2" width="1" height="1" fill="#ff8fb8"/><rect x="7" y="2" width="1" height="1" fill="#ff8fb8"/><rect x="4" y="3" width="1" height="1" fill="#e0772a"/><rect x="6" y="3" width="1" height="1" fill="#e0772a"/><rect x="2" y="5" width="2" height="2" fill="#2a1a12"/><rect x="2" y="5" width="1" height="1" fill="#ffffff"/><rect x="6" y="5" width="2" height="2" fill="#2a1a12"/><rect x="6" y="5" width="1" height="1" fill="#ffffff"/><rect x="3" y="7" width="5" height="2" fill="#ffe6c7"/><rect x="5" y="7" width="1" height="1" fill="#ff8fb8"/><rect x="1" y="7" width="1" height="1" fill="#ffb3c8"/><rect x="9" y="7" width="1" height="1" fill="#ffb3c8"/><rect class="tongue" x="4" y="9" width="1" height="1" fill="#ff8fb8"/></g></g></svg></div></div>
 </section>
 <div class="toast" id="toast" hidden role="status"></div>
 </div>
