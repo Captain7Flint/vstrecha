@@ -4,47 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d0820">
+<meta name="theme-color" content="#0b1026">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Тёплый уголок</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=PT+Sans:wght@400;700&display=swap">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:24px 12px 40px;background-color:#0d0820;background-image:radial-gradient(#fff 1px,transparent 1.2px),radial-gradient(#ff9ad5 1px,transparent 1.2px);background-size:40px 40px,64px 64px;background-position:0 0,20px 30px;font-family:Verdana,Tahoma,sans-serif;color:#f6e9ff;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;padding:24px 12px 40px;background-color:#0b1026;background-image:radial-gradient(#fff 1px,transparent 1.2px),radial-gradient(#f3d58a 1px,transparent 1.2px);background-size:40px 40px,64px 64px;background-position:0 0,20px 30px;font-family:Verdana,Tahoma,sans-serif;color:#e6e9ff;-webkit-text-size-adjust:100%}
 .wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.card{border:2px solid #ff7eb6;border-radius:10px;background:#1a0d2e;padding:14px;display:flex;flex-direction:column;gap:10px}
-.blue{border-color:#9fd8ff;background:#12122e}
-.gold{border-color:#fff3a8;background:#1d1a10}
-.glit{background:linear-gradient(90deg,#ff7eb6,#fff3a8,#9fd8ff,#ff7eb6);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gl 4s linear infinite}
+.card{border:2px solid #f3d58a;border-radius:10px;background:#121a3a;padding:14px;display:flex;flex-direction:column;gap:10px}
+.blue{border-color:#8fd3c7;background:#121a3a}
+.gold{border-color:#f3d58a;background:#151c3d}
+.glit{background:linear-gradient(90deg,#f3d58a,#f3d58a,#8fd3c7,#f3d58a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gl 4s linear infinite}
 @keyframes gl{to{background-position:300% 0}}
 .met{position:absolute;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-30deg);animation:fall 1.6s ease-in infinite;opacity:0}
 @keyframes fall{0%{opacity:0;translate:0 0}10%{opacity:1}100%{opacity:0;translate:-260px 150px}}
-.pbtn{font-family:Verdana,sans-serif;font-size:13px;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid #ff7eb6;background:#2a0f3a;color:#ffe3f3;cursor:pointer}
-.pbtn:active{background:#3d1652}
-.stk{background:#0f0f26;border:2px solid #3b3b7a;border-radius:10px;min-width:64px;min-height:64px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:6px}
-.stk[aria-pressed=true]{border-color:#ff7eb6;box-shadow:0 0 10px #ff7eb6}
+.pbtn{font-family:Verdana,sans-serif;font-size:13px;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid #f3d58a;background:#1a2450;color:#e6e9ff;cursor:pointer}
+.pbtn:active{background:#24305f}
+.stk{background:#0f1530;border:2px solid #2a3566;border-radius:10px;min-width:64px;min-height:64px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:6px}
+.stk[aria-pressed=true]{border-color:#f3d58a;box-shadow:0 0 10px #f3d58a}
 .flower{background:none;border:none;padding:6px;cursor:pointer;min-width:64px;min-height:64px;-webkit-tap-highlight-color:transparent}
 .fl{display:inline-block;transition:transform .3s ease,filter .3s ease}
 .fl.pop{animation:pop .35s ease}
 @keyframes pop{0%{scale:1}40%{scale:1.25}100%{scale:1}}
-.fl.glow{filter:drop-shadow(0 0 6px #ff7eb6) drop-shadow(0 0 14px #fff3a8)}
+.fl.glow{filter:drop-shadow(0 0 6px #f3d58a) drop-shadow(0 0 14px #f3d58a)}
 .spark{position:absolute;pointer-events:none;font-size:22px;line-height:1;translate:-50% -50%;animation:spark .9s ease-out forwards;text-shadow:0 0 8px currentColor;z-index:5}
 @keyframes spark{0%{opacity:0;scale:.3;rotate:0deg}25%{opacity:1;scale:1.3}100%{opacity:0;scale:.6;rotate:160deg;translate:-50% -160%}}
-.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;max-width:90vw;background:#1d1a10;border:2px solid #fff3a8;border-radius:10px;padding:10px 14px;font-size:13px;color:#fff3a8;z-index:10;text-align:center}
-.arr{background:none;border:2px solid #3b3b7a;border-radius:22px;color:#cfe9ff;min-width:44px;min-height:44px;font-size:14px;cursor:pointer}
-.arr:active{background:#1d1d48}
-.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#3b3b7a}.dots i.on{background:#9fd8ff}
-.eyes{display:flex;gap:10px;justify-content:center;align-items:center;width:72px;height:36px;background:#000;border:2px solid #3b3b7a;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;max-width:90vw;background:#151c3d;border:2px solid #f3d58a;border-radius:10px;padding:10px 14px;font-size:13px;color:#f3d58a;z-index:10;text-align:center}
+.arr{background:none;border:2px solid #2a3566;border-radius:22px;color:#9aa3d1;min-width:44px;min-height:44px;font-size:14px;cursor:pointer}
+.arr:active{background:#1a2450}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#2a3566}.dots i.on{background:#8fd3c7}
+.eyes{display:flex;gap:10px;justify-content:center;align-items:center;width:72px;height:36px;background:#000;border:2px solid #2a3566;border-radius:10px}
 .eyes i{display:block;width:16px;height:20px;background:#e8fff4;border-radius:6px;box-shadow:0 0 6px #9fffd5;animation:look 4s ease-in-out infinite,blink 4s steps(1) infinite}
 @keyframes look{0%,15%{translate:0 0}25%,45%{translate:-7px 0}55%,75%{translate:7px 0}85%,100%{translate:0 0}}
 @keyframes blink{0%,49%{scale:1 1}50%,53%{scale:1 .12}54%,100%{scale:1 1}}
 html,body{overflow-x:clip}
-.floor{position:relative;height:120px;margin:28px calc(50% - 50vw) -40px;width:100vw;overflow:hidden;border-top:2px solid #3b3b7a;background:linear-gradient(#120b26,#1b1238)}
-.floor::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#24184a 0 46px,#1f1540 46px 48px)}
+.floor{position:relative;height:120px;margin:28px calc(50% - 50vw) -40px;width:100vw;overflow:hidden;border-top:2px solid #2a3566;background:linear-gradient(#0e1430,#141c40)}
+.floor::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#1c2550 0 46px,#18204a 46px 48px)}
 .mug{position:absolute;left:24px;bottom:22px;z-index:2;background:none;border:none;padding:0;cursor:pointer;transform-origin:100% 100%;transition:transform .45s cubic-bezier(.5,-0.3,.7,1),opacity 3s,left 1.4s linear;-webkit-tap-highlight-color:transparent}
 .mug svg{display:block}
 .mug.tip{transform:rotate(90deg)}
@@ -71,12 +71,73 @@ html,body{overflow-x:clip}
 @keyframes lap{50%{transform:translateY(1px)}}
 .cat.lap .tail{animation:wag 1.2s ease-in-out infinite;transform-origin:20px 9px;transform-box:view-box}
 @keyframes wag{50%{transform:rotate(12deg)}}
-.purr{position:absolute;left:4px;top:-20px;font-size:11px;color:#cdb6e6;white-space:nowrap;opacity:0;transition:opacity .3s}
+.purr{position:absolute;left:4px;top:-20px;font-size:11px;color:#9aa3d1;white-space:nowrap;opacity:0;transition:opacity .3s}
 .purr.on{opacity:1;animation:purr 1s ease-in-out infinite}
 @keyframes purr{50%{translate:0 -3px}}
-footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:#cdb6e6;text-align:center}
+.envs{display:flex;flex-wrap:wrap;gap:8px}
+.env{flex:1 1 30%;min-width:88px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#0f1530;border:2px solid #2a3566;border-radius:10px;color:#c9cff0;font-family:Verdana,sans-serif;font-size:12px;cursor:pointer;padding:6px}
+.env svg{display:block;transition:translate .25s}
+.env .fo{opacity:0}
+.env[aria-pressed=true]{border-color:#f3d58a;box-shadow:0 0 10px #f3d58a}
+.env[aria-pressed=true] .fo{opacity:1}.env[aria-pressed=true] .fc{opacity:0}
+.env[aria-pressed=true] svg{translate:0 -2px}
+.letter{background:#fdf8ec;color:#2a2440;border-radius:8px;padding:12px 14px;box-shadow:0 0 0 2px #f3d58a;animation:letterIn .4s ease-out}
+.lt-h{font-size:12px;color:#8a6a1e;margin-bottom:6px}
+@keyframes letterIn{from{opacity:0;translate:0 -8px}to{opacity:1;translate:0 0}}
+.cat{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.catimg{transform-origin:50% 100%}
+.cat .shut{opacity:0}
+.cat.sleep .eyes{opacity:0}.cat.sleep .shut{opacity:1}
+.cat.sleep .catimg{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{scale:1 1.05}}
+.cat.pet .head{animation:nuzzle .5s ease-in-out infinite}
+@keyframes nuzzle{50%{transform:translate(-.6px,.6px)}}
+.cat.pet .tail{animation:wag .8s ease-in-out infinite;transform-origin:20px 9px;transform-box:view-box}
+.heart{position:absolute;z-index:4;color:#f3d58a;font-size:16px;pointer-events:none;text-shadow:0 0 6px #f3d58a;animation:heartup 1.5s ease-out forwards}
+@keyframes heartup{0%{opacity:0;translate:0 10px;scale:.5}20%{opacity:1;scale:1.15}100%{opacity:0;translate:var(--dx) -56px;scale:.9}}
+footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:#9aa3d1;text-align:center}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.steam i,.purr.on,.met,.spark,.eyes i{animation:none}.spark{opacity:0}.glit{color:#ffb3dd;background:none}}
+@media (prefers-reduced-motion:reduce){.heart,.cat.sleep .catimg,.letter{animation:none}.steam i,.purr.on,.met,.spark,.eyes i{animation:none}.spark{opacity:0}.glit{color:#f3d58a;background:none}}
+
+/* Тема «Ночное небо»: пиксельно, но собранно */
+body{font-family:'PT Sans',system-ui,sans-serif;background-image:radial-gradient(#ffffff55 1px,transparent 1.3px),radial-gradient(#f3d58a44 1px,transparent 1.3px)}
+.card{border-radius:6px;box-shadow:3px 3px 0 #2a3566}
+.card h2{font-family:'Press Start 2P',monospace;font-size:11px!important;line-height:1.6}
+.glit{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f3d58a!important;animation:none!important;text-shadow:0 0 12px #f3d58a44}
+.subt{font-size:14px;color:#9aa3d1}
+.pbtn{font-family:'PT Sans',system-ui,sans-serif;font-size:14px;border-radius:4px;box-shadow:2px 2px 0 #f3d58a}
+.pbtn:active{translate:2px 2px;box-shadow:none}
+.stk,.env,.arr{border-radius:4px}
+.fl.glow{filter:drop-shadow(0 0 6px #f3d58a) drop-shadow(0 0 14px #8fd3c7)}
+#mood{border-left:3px solid #8fd3c7!important;border-radius:2px!important}
+
+/* Секретная тема «Закат 16-бит»: включается 30 нажатиями подряд на значок сверху */
+.emb-sun{display:none}
+body.sunset .emb-moon{display:none}body.sunset .emb-sun{display:block}
+body.sunset{color:#fff1e6;background-color:#2b1055;background-image:radial-gradient(#ffffff44 1px,transparent 1.3px),linear-gradient(180deg,#2b1055 0%,#5b1f6b 45%,#c2410c 100%);background-size:34px 34px,100% 100%;background-attachment:scroll}
+body.sunset .card{background:#1f0b3acc;border-color:#ff9e64;box-shadow:3px 3px 0 #ff9e64}
+body.sunset .card h2{color:#ff6f91!important}
+body.sunset .glit{color:#ffcc66!important;text-shadow:0 0 12px #ffcc6655}
+body.sunset .subt,body.sunset footer{color:#f5c2a8}
+body.sunset [style*="color:#9aa3d1"],body.sunset [style*="color:#c9cff0"]{color:#f5c2a8!important}
+body.sunset [style*="color:#f3d58a"]{color:#ffcc66!important}
+body.sunset .pbtn{background:#3a1450;border-color:#ffcc66;color:#fff1e6;box-shadow:2px 2px 0 #ffcc66}
+body.sunset #mood{background:#2a0e45!important;border-color:#ff9e64!important;border-left-color:#ff6f91!important}
+body.sunset .stk,body.sunset .env{background:#2a0e45;border-color:#ff9e64;color:#fff1e6}
+body.sunset .stk[aria-pressed=true],body.sunset .env[aria-pressed=true]{border-color:#ffcc66;box-shadow:0 0 10px #ffcc66}
+body.sunset .arr{border-color:#ff9e64;color:#f5c2a8}
+body.sunset .dots i{background:#ff9e6455}body.sunset .dots i.on{background:#ffcc66}
+body.sunset .letter{box-shadow:0 0 0 2px #ff9e64}
+body.sunset .floor{border-top-color:#ff9e64;background:linear-gradient(#3a1450,#4a1a3a)}
+body.sunset .floor::after{background:repeating-linear-gradient(90deg,#5a2240 0 46px,#4a1a36 46px 48px)}
+body.sunset .fl.glow{filter:drop-shadow(0 0 6px #ffcc66) drop-shadow(0 0 14px #ff6f91)}
+body.sunset .toast{background:#2a0e45;border-color:#ffcc66;color:#ffcc66}
+
+.fly{position:fixed;z-index:20;pointer-events:none;transition:transform .7s cubic-bezier(.3,.7,.4,1),opacity .7s;opacity:1}
+.cat.jump .catimg{animation:jump .55s ease-out 2}
+@keyframes jump{40%{translate:0 -28px}}
+.cat.wiggle .catimg{animation:wiggle .4s ease-in-out 4}
+@keyframes wiggle{25%{rotate:-6deg}75%{rotate:6deg}}
 </style>
 </head>
 <body>
@@ -91,14 +152,15 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1
 <div class="met" style="top:20px;left:100%;animation-delay:.2s"></div>
 <div class="met" style="top:80px;left:85%;animation-delay:1.3s"></div>
 </div>
-<button class="flower" id="flower" aria-label="Цветок"><span class="fl" id="fl"><svg width="56" height="72" viewBox="0 0 7 9" shape-rendering="crispEdges" role="img" aria-label="пиксельный цветок"><rect x="2" y="0" width="1" height="1" fill="#ff7eb6"></rect><rect x="4" y="0" width="1" height="1" fill="#ff7eb6"></rect><rect x="1" y="1" width="1" height="1" fill="#ff7eb6"></rect><rect x="2" y="1" width="1" height="1" fill="#ff7eb6"></rect><rect x="3" y="1" width="1" height="1" fill="#ff7eb6"></rect><rect x="4" y="1" width="1" height="1" fill="#ff7eb6"></rect><rect x="5" y="1" width="1" height="1" fill="#ff7eb6"></rect><rect x="0" y="2" width="1" height="1" fill="#ff7eb6"></rect><rect x="1" y="2" width="1" height="1" fill="#ff7eb6"></rect><rect x="2" y="2" width="1" height="1" fill="#ffd23f"></rect><rect x="3" y="2" width="1" height="1" fill="#ffd23f"></rect><rect x="4" y="2" width="1" height="1" fill="#ffd23f"></rect><rect x="5" y="2" width="1" height="1" fill="#ff7eb6"></rect><rect x="6" y="2" width="1" height="1" fill="#ff7eb6"></rect><rect x="1" y="3" width="1" height="1" fill="#ff7eb6"></rect><rect x="2" y="3" width="1" height="1" fill="#ffd23f"></rect><rect x="3" y="3" width="1" height="1" fill="#ffd23f"></rect><rect x="4" y="3" width="1" height="1" fill="#ffd23f"></rect><rect x="5" y="3" width="1" height="1" fill="#ff7eb6"></rect><rect x="0" y="4" width="1" height="1" fill="#ff7eb6"></rect><rect x="1" y="4" width="1" height="1" fill="#ff7eb6"></rect><rect x="2" y="4" width="1" height="1" fill="#ffd23f"></rect><rect x="3" y="4" width="1" height="1" fill="#ffd23f"></rect><rect x="4" y="4" width="1" height="1" fill="#ffd23f"></rect><rect x="5" y="4" width="1" height="1" fill="#ff7eb6"></rect><rect x="6" y="4" width="1" height="1" fill="#ff7eb6"></rect><rect x="1" y="5" width="1" height="1" fill="#ff7eb6"></rect><rect x="2" y="5" width="1" height="1" fill="#ff7eb6"></rect><rect x="3" y="5" width="1" height="1" fill="#ff7eb6"></rect><rect x="4" y="5" width="1" height="1" fill="#ff7eb6"></rect><rect x="5" y="5" width="1" height="1" fill="#ff7eb6"></rect><rect x="2" y="6" width="1" height="1" fill="#ff7eb6"></rect><rect x="3" y="6" width="1" height="1" fill="#2e9e44"></rect><rect x="4" y="6" width="1" height="1" fill="#ff7eb6"></rect><rect x="3" y="7" width="1" height="1" fill="#2e9e44"></rect><rect x="2" y="8" width="1" height="1" fill="#2e9e44"></rect><rect x="3" y="8" width="1" height="1" fill="#2e9e44"></rect></svg></span></button>
-<h1 class="glit" style="margin:0;font-family:'Press Start 2P',monospace;font-size:20px;line-height:1.5">Сайт хорошего настроения</h1>
-<div id="status" style="font-size:13px;color:#e2cdf5"></div>
+<button class="flower" id="flower" aria-label="Луна"><span class="fl" id="fl"><svg class="emb-moon" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" role="img" aria-label="пиксельная луна"><rect x="5" y="2" width="1" height="1" fill="#f3d58a"/><rect x="6" y="2" width="1" height="1" fill="#f3d58a"/><rect x="4" y="3" width="1" height="1" fill="#f3d58a"/><rect x="5" y="3" width="1" height="1" fill="#f3d58a"/><rect x="3" y="4" width="1" height="1" fill="#f3d58a"/><rect x="4" y="4" width="1" height="1" fill="#f3d58a"/><rect x="5" y="4" width="1" height="1" fill="#f3d58a"/><rect x="2" y="5" width="1" height="1" fill="#f3d58a"/><rect x="3" y="5" width="1" height="1" fill="#f3d58a"/><rect x="4" y="5" width="1" height="1" fill="#f3d58a"/><rect x="5" y="5" width="1" height="1" fill="#f3d58a"/><rect x="2" y="6" width="1" height="1" fill="#f3d58a"/><rect x="3" y="6" width="1" height="1" fill="#d9b866"/><rect x="4" y="6" width="1" height="1" fill="#f3d58a"/><rect x="5" y="6" width="1" height="1" fill="#f3d58a"/><rect x="1" y="7" width="1" height="1" fill="#f3d58a"/><rect x="2" y="7" width="1" height="1" fill="#f3d58a"/><rect x="3" y="7" width="1" height="1" fill="#f3d58a"/><rect x="4" y="7" width="1" height="1" fill="#f3d58a"/><rect x="5" y="7" width="1" height="1" fill="#f3d58a"/><rect x="1" y="8" width="1" height="1" fill="#f3d58a"/><rect x="2" y="8" width="1" height="1" fill="#f3d58a"/><rect x="3" y="8" width="1" height="1" fill="#f3d58a"/><rect x="4" y="8" width="1" height="1" fill="#f3d58a"/><rect x="5" y="8" width="1" height="1" fill="#f3d58a"/><rect x="1" y="9" width="1" height="1" fill="#f3d58a"/><rect x="2" y="9" width="1" height="1" fill="#f3d58a"/><rect x="3" y="9" width="1" height="1" fill="#f3d58a"/><rect x="4" y="9" width="1" height="1" fill="#f3d58a"/><rect x="5" y="9" width="1" height="1" fill="#f3d58a"/><rect x="6" y="9" width="1" height="1" fill="#f3d58a"/><rect x="2" y="10" width="1" height="1" fill="#d9b866"/><rect x="3" y="10" width="1" height="1" fill="#f3d58a"/><rect x="4" y="10" width="1" height="1" fill="#f3d58a"/><rect x="5" y="10" width="1" height="1" fill="#f3d58a"/><rect x="6" y="10" width="1" height="1" fill="#f3d58a"/><rect x="7" y="10" width="1" height="1" fill="#f3d58a"/><rect x="2" y="11" width="1" height="1" fill="#f3d58a"/><rect x="3" y="11" width="1" height="1" fill="#f3d58a"/><rect x="4" y="11" width="1" height="1" fill="#f3d58a"/><rect x="5" y="11" width="1" height="1" fill="#f3d58a"/><rect x="6" y="11" width="1" height="1" fill="#f3d58a"/><rect x="7" y="11" width="1" height="1" fill="#f3d58a"/><rect x="8" y="11" width="1" height="1" fill="#f3d58a"/><rect x="9" y="11" width="1" height="1" fill="#f3d58a"/><rect x="10" y="11" width="1" height="1" fill="#f3d58a"/><rect x="11" y="11" width="1" height="1" fill="#f3d58a"/><rect x="12" y="11" width="1" height="1" fill="#f3d58a"/><rect x="13" y="11" width="1" height="1" fill="#8fd3c7"/><rect x="3" y="12" width="1" height="1" fill="#f3d58a"/><rect x="4" y="12" width="1" height="1" fill="#f3d58a"/><rect x="5" y="12" width="1" height="1" fill="#f3d58a"/><rect x="6" y="12" width="1" height="1" fill="#f3d58a"/><rect x="7" y="12" width="1" height="1" fill="#f3d58a"/><rect x="8" y="12" width="1" height="1" fill="#f3d58a"/><rect x="9" y="12" width="1" height="1" fill="#f3d58a"/><rect x="10" y="12" width="1" height="1" fill="#f3d58a"/><rect x="11" y="12" width="1" height="1" fill="#f3d58a"/><rect x="12" y="12" width="1" height="1" fill="#f3d58a"/><rect x="4" y="13" width="1" height="1" fill="#f3d58a"/><rect x="5" y="13" width="1" height="1" fill="#f3d58a"/><rect x="6" y="13" width="1" height="1" fill="#f3d58a"/><rect x="7" y="13" width="1" height="1" fill="#f3d58a"/><rect x="8" y="13" width="1" height="1" fill="#f3d58a"/><rect x="9" y="13" width="1" height="1" fill="#f3d58a"/><rect x="10" y="13" width="1" height="1" fill="#f3d58a"/><rect x="11" y="13" width="1" height="1" fill="#f3d58a"/><rect x="5" y="14" width="1" height="1" fill="#f3d58a"/><rect x="6" y="14" width="1" height="1" fill="#f3d58a"/><rect x="7" y="14" width="1" height="1" fill="#f3d58a"/><rect x="8" y="14" width="1" height="1" fill="#f3d58a"/><rect x="9" y="14" width="1" height="1" fill="#f3d58a"/><rect x="10" y="14" width="1" height="1" fill="#f3d58a"/><rect x="13" y="9" width="1" height="1" fill="#8fd3c7"/><rect x="14" y="10" width="1" height="1" fill="#8fd3c7"/><rect x="12" y="10" width="1" height="1" fill="#8fd3c7"/><rect x="13" y="10" width="1" height="1" fill="#8fd3c7"/></svg><svg class="emb-sun" viewBox="0 0 16 12" width="64" height="48" shape-rendering="crispEdges" role="img" aria-label="пиксельное солнце"><rect x="4" y="2" width="1" height="1" fill="#ffe08a"/><rect x="5" y="2" width="1" height="1" fill="#ffe08a"/><rect x="6" y="2" width="1" height="1" fill="#ffe08a"/><rect x="7" y="2" width="1" height="1" fill="#ffe08a"/><rect x="8" y="2" width="1" height="1" fill="#ffe08a"/><rect x="9" y="2" width="1" height="1" fill="#ffe08a"/><rect x="10" y="2" width="1" height="1" fill="#ffe08a"/><rect x="11" y="2" width="1" height="1" fill="#ffe08a"/><rect x="3" y="3" width="1" height="1" fill="#ffb35c"/><rect x="4" y="3" width="1" height="1" fill="#ffb35c"/><rect x="5" y="3" width="1" height="1" fill="#ffb35c"/><rect x="6" y="3" width="1" height="1" fill="#ffb35c"/><rect x="7" y="3" width="1" height="1" fill="#ffb35c"/><rect x="8" y="3" width="1" height="1" fill="#ffb35c"/><rect x="9" y="3" width="1" height="1" fill="#ffb35c"/><rect x="10" y="3" width="1" height="1" fill="#ffb35c"/><rect x="11" y="3" width="1" height="1" fill="#ffb35c"/><rect x="12" y="3" width="1" height="1" fill="#ffb35c"/><rect x="2" y="4" width="1" height="1" fill="#ffb35c"/><rect x="3" y="4" width="1" height="1" fill="#ffb35c"/><rect x="4" y="4" width="1" height="1" fill="#ffb35c"/><rect x="5" y="4" width="1" height="1" fill="#ffb35c"/><rect x="6" y="4" width="1" height="1" fill="#ffb35c"/><rect x="7" y="4" width="1" height="1" fill="#ffb35c"/><rect x="8" y="4" width="1" height="1" fill="#ffb35c"/><rect x="9" y="4" width="1" height="1" fill="#ffb35c"/><rect x="10" y="4" width="1" height="1" fill="#ffb35c"/><rect x="11" y="4" width="1" height="1" fill="#ffb35c"/><rect x="12" y="4" width="1" height="1" fill="#ffb35c"/><rect x="13" y="4" width="1" height="1" fill="#ffb35c"/><rect x="2" y="5" width="1" height="1" fill="#ffb35c"/><rect x="3" y="5" width="1" height="1" fill="#ffb35c"/><rect x="4" y="5" width="1" height="1" fill="#ffb35c"/><rect x="5" y="5" width="1" height="1" fill="#ffb35c"/><rect x="6" y="5" width="1" height="1" fill="#ffb35c"/><rect x="7" y="5" width="1" height="1" fill="#ffb35c"/><rect x="8" y="5" width="1" height="1" fill="#ffb35c"/><rect x="9" y="5" width="1" height="1" fill="#ffb35c"/><rect x="10" y="5" width="1" height="1" fill="#ffb35c"/><rect x="11" y="5" width="1" height="1" fill="#ffb35c"/><rect x="12" y="5" width="1" height="1" fill="#ffb35c"/><rect x="13" y="5" width="1" height="1" fill="#ffb35c"/><rect x="1" y="6" width="1" height="1" fill="#ff7a59"/><rect x="2" y="6" width="1" height="1" fill="#ff7a59"/><rect x="3" y="6" width="1" height="1" fill="#ff7a59"/><rect x="4" y="6" width="1" height="1" fill="#ff7a59"/><rect x="5" y="6" width="1" height="1" fill="#ff7a59"/><rect x="6" y="6" width="1" height="1" fill="#ff7a59"/><rect x="7" y="6" width="1" height="1" fill="#ff7a59"/><rect x="8" y="6" width="1" height="1" fill="#ff7a59"/><rect x="9" y="6" width="1" height="1" fill="#ff7a59"/><rect x="10" y="6" width="1" height="1" fill="#ff7a59"/><rect x="11" y="6" width="1" height="1" fill="#ff7a59"/><rect x="12" y="6" width="1" height="1" fill="#ff7a59"/><rect x="13" y="6" width="1" height="1" fill="#ff7a59"/><rect x="14" y="6" width="1" height="1" fill="#ff7a59"/><rect x="1" y="8" width="1" height="1" fill="#ff7a59"/><rect x="2" y="8" width="1" height="1" fill="#ff7a59"/><rect x="3" y="8" width="1" height="1" fill="#ff7a59"/><rect x="4" y="8" width="1" height="1" fill="#ff7a59"/><rect x="5" y="8" width="1" height="1" fill="#ff7a59"/><rect x="6" y="8" width="1" height="1" fill="#ff7a59"/><rect x="7" y="8" width="1" height="1" fill="#ff7a59"/><rect x="8" y="8" width="1" height="1" fill="#ff7a59"/><rect x="9" y="8" width="1" height="1" fill="#ff7a59"/><rect x="10" y="8" width="1" height="1" fill="#ff7a59"/><rect x="11" y="8" width="1" height="1" fill="#ff7a59"/><rect x="12" y="8" width="1" height="1" fill="#ff7a59"/><rect x="13" y="8" width="1" height="1" fill="#ff7a59"/><rect x="14" y="8" width="1" height="1" fill="#ff7a59"/><rect x="1" y="10" width="1" height="1" fill="#ff6f91"/><rect x="2" y="10" width="1" height="1" fill="#ff6f91"/><rect x="3" y="10" width="1" height="1" fill="#ff6f91"/><rect x="4" y="10" width="1" height="1" fill="#ff6f91"/><rect x="5" y="10" width="1" height="1" fill="#ff6f91"/><rect x="6" y="10" width="1" height="1" fill="#ff6f91"/><rect x="7" y="10" width="1" height="1" fill="#ff6f91"/><rect x="8" y="10" width="1" height="1" fill="#ff6f91"/><rect x="9" y="10" width="1" height="1" fill="#ff6f91"/><rect x="10" y="10" width="1" height="1" fill="#ff6f91"/><rect x="11" y="10" width="1" height="1" fill="#ff6f91"/><rect x="12" y="10" width="1" height="1" fill="#ff6f91"/><rect x="13" y="10" width="1" height="1" fill="#ff6f91"/><rect x="14" y="10" width="1" height="1" fill="#ff6f91"/></svg></span></button>
+<h1 class="glit" style="margin:0;font-family:'Press Start 2P',monospace;font-size:18px;line-height:1.5">Тёплый уголок</h1>
+<div class="subt">место, где можно выдохнуть</div>
+<div id="status" style="font-size:13px;color:#c9cff0"></div>
 <button class="pbtn" id="rainBtn">Запустить звездопад</button>
 </section>
 
-<section class="card" id="secret" hidden style="border-color:#fff3a8">
-<div style="font-size:12px;color:#fff3a8">Секретное сообщение</div>
+<section class="card" id="secret" hidden style="border-color:#f3d58a">
+<div style="font-size:12px;color:#f3d58a">Секретное сообщение</div>
 <p id="secretText" style="margin:0;font-size:14px;line-height:1.55"></p>
 <button class="pbtn" id="closeSecret" style="align-self:flex-start">Закрыть</button>
 </section>
@@ -106,7 +168,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1
 <section class="card blue" id="bday" style="align-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%">
 <button class="arr" id="cdPrev" aria-label="Предыдущий таймер">&#9664;</button>
-<div id="cdLabel" style="font-size:13px;color:#cfe9ff;text-align:center"></div>
+<div id="cdLabel" style="font-size:13px;color:#9aa3d1;text-align:center"></div>
 <button class="arr" id="cdNext" aria-label="Следующий таймер">&#9654;</button>
 </div>
 <div class="glit" id="cd" style="font-family:'Press Start 2P',monospace;font-size:22px;line-height:1.4;text-align:center"></div>
@@ -115,25 +177,31 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1
 </section>
 
 <section class="card">
-<h2 style="margin:0;font-size:15px;color:#ffb3dd">Кнопка настроения</h2>
-<p id="mood" style="margin:0;font-size:15px;line-height:1.55;min-height:46px;background:#120a22;border:1px solid #5b2a73;border-radius:8px;padding:12px">Нажми на кнопку, и станет чуть лучше.</p>
+<h2 style="margin:0;font-size:15px;color:#f3d58a">Кнопка настроения</h2>
+<p id="mood" style="margin:0;font-size:15px;line-height:1.55;min-height:46px;background:#0f1530;border:1px solid #2a3566;border-radius:8px;padding:12px">Нажми на кнопку, и станет чуть лучше.</p>
 <button class="pbtn" id="moodBtn" style="align-self:flex-start">Поднять настроение</button>
 </section>
 
+<section class="card" id="envSec">
+<h2 style="margin:0;font-size:15px;color:#f3d58a">Открой, когда…</h2>
+<div class="envs" id="envs"></div>
+<div class="letter" id="letter" hidden><div class="lt-h" id="letterH"></div><p id="letterT" style="margin:0;font-size:15px;line-height:1.55"></p></div>
+</section>
+
 <section class="card gold">
-<div style="font-size:12px;color:#fff3a8">Новость дня · 13.12.2026</div>
-<p style="margin:0;font-size:14px;line-height:1.55">Сегодня метеоры пролетят без зрителей. Им не обидно, они всё равно сгорают за секунду. А ты не сгорай, доделывай спокойно. Звездопад за мной. 🙃</p>
+<div style="font-size:12px;color:#f3d58a">Новость дня · 19.12.2026</div>
+<p style="margin:0;font-size:14px;line-height:1.55">Через два дня самая длинная ночь в году. Звёздам больше смены, тебе больше сна. Всё по-честному. 🙃</p>
 </section>
 
 <section class="card blue">
-<h2 style="margin:0;font-size:15px;color:#cfe9ff">Стикеры</h2>
+<h2 style="margin:0;font-size:15px;color:#9aa3d1">Стикеры</h2>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
 <button class="stk" data-k="heart" aria-label="Сердце" aria-pressed="false"><svg width="40" height="35" viewBox="0 0 8 7" shape-rendering="crispEdges" role="img" aria-label="пиксельное сердце"><rect x="1" y="0" width="1" height="1" fill="#e0245e"></rect><rect x="2" y="0" width="1" height="1" fill="#e0245e"></rect><rect x="5" y="0" width="1" height="1" fill="#e0245e"></rect><rect x="6" y="0" width="1" height="1" fill="#e0245e"></rect><rect x="0" y="1" width="1" height="1" fill="#e0245e"></rect><rect x="1" y="1" width="1" height="1" fill="#e0245e"></rect><rect x="2" y="1" width="1" height="1" fill="#e0245e"></rect><rect x="3" y="1" width="1" height="1" fill="#e0245e"></rect><rect x="4" y="1" width="1" height="1" fill="#e0245e"></rect><rect x="5" y="1" width="1" height="1" fill="#e0245e"></rect><rect x="6" y="1" width="1" height="1" fill="#e0245e"></rect><rect x="7" y="1" width="1" height="1" fill="#e0245e"></rect><rect x="0" y="2" width="1" height="1" fill="#e0245e"></rect><rect x="1" y="2" width="1" height="1" fill="#e0245e"></rect><rect x="2" y="2" width="1" height="1" fill="#ffffff"></rect><rect x="3" y="2" width="1" height="1" fill="#e0245e"></rect><rect x="4" y="2" width="1" height="1" fill="#e0245e"></rect><rect x="5" y="2" width="1" height="1" fill="#e0245e"></rect><rect x="6" y="2" width="1" height="1" fill="#e0245e"></rect><rect x="7" y="2" width="1" height="1" fill="#e0245e"></rect><rect x="0" y="3" width="1" height="1" fill="#e0245e"></rect><rect x="1" y="3" width="1" height="1" fill="#e0245e"></rect><rect x="2" y="3" width="1" height="1" fill="#e0245e"></rect><rect x="3" y="3" width="1" height="1" fill="#e0245e"></rect><rect x="4" y="3" width="1" height="1" fill="#e0245e"></rect><rect x="5" y="3" width="1" height="1" fill="#e0245e"></rect><rect x="6" y="3" width="1" height="1" fill="#e0245e"></rect><rect x="7" y="3" width="1" height="1" fill="#e0245e"></rect><rect x="1" y="4" width="1" height="1" fill="#e0245e"></rect><rect x="2" y="4" width="1" height="1" fill="#e0245e"></rect><rect x="3" y="4" width="1" height="1" fill="#e0245e"></rect><rect x="4" y="4" width="1" height="1" fill="#e0245e"></rect><rect x="5" y="4" width="1" height="1" fill="#e0245e"></rect><rect x="6" y="4" width="1" height="1" fill="#e0245e"></rect><rect x="2" y="5" width="1" height="1" fill="#e0245e"></rect><rect x="3" y="5" width="1" height="1" fill="#e0245e"></rect><rect x="4" y="5" width="1" height="1" fill="#e0245e"></rect><rect x="5" y="5" width="1" height="1" fill="#e0245e"></rect><rect x="3" y="6" width="1" height="1" fill="#e0245e"></rect><rect x="4" y="6" width="1" height="1" fill="#e0245e"></rect></svg></button>
 <button class="stk" data-k="star" aria-label="Звезда" aria-pressed="false"><svg width="45" height="45" viewBox="0 0 9 9" shape-rendering="crispEdges" role="img" aria-label="пиксельная звезда"><rect x="4" y="0" width="1" height="1" fill="#f5b301"></rect><rect x="4" y="1" width="1" height="1" fill="#f5b301"></rect><rect x="3" y="2" width="1" height="1" fill="#f5b301"></rect><rect x="4" y="2" width="1" height="1" fill="#ffe066"></rect><rect x="5" y="2" width="1" height="1" fill="#f5b301"></rect><rect x="0" y="3" width="1" height="1" fill="#f5b301"></rect><rect x="1" y="3" width="1" height="1" fill="#f5b301"></rect><rect x="2" y="3" width="1" height="1" fill="#f5b301"></rect><rect x="3" y="3" width="1" height="1" fill="#f5b301"></rect><rect x="4" y="3" width="1" height="1" fill="#ffe066"></rect><rect x="5" y="3" width="1" height="1" fill="#f5b301"></rect><rect x="6" y="3" width="1" height="1" fill="#f5b301"></rect><rect x="7" y="3" width="1" height="1" fill="#f5b301"></rect><rect x="8" y="3" width="1" height="1" fill="#f5b301"></rect><rect x="1" y="4" width="1" height="1" fill="#f5b301"></rect><rect x="2" y="4" width="1" height="1" fill="#f5b301"></rect><rect x="3" y="4" width="1" height="1" fill="#ffe066"></rect><rect x="4" y="4" width="1" height="1" fill="#ffe066"></rect><rect x="5" y="4" width="1" height="1" fill="#ffe066"></rect><rect x="6" y="4" width="1" height="1" fill="#f5b301"></rect><rect x="7" y="4" width="1" height="1" fill="#f5b301"></rect><rect x="2" y="5" width="1" height="1" fill="#f5b301"></rect><rect x="3" y="5" width="1" height="1" fill="#f5b301"></rect><rect x="4" y="5" width="1" height="1" fill="#f5b301"></rect><rect x="5" y="5" width="1" height="1" fill="#f5b301"></rect><rect x="6" y="5" width="1" height="1" fill="#f5b301"></rect><rect x="2" y="6" width="1" height="1" fill="#f5b301"></rect><rect x="3" y="6" width="1" height="1" fill="#f5b301"></rect><rect x="5" y="6" width="1" height="1" fill="#f5b301"></rect><rect x="6" y="6" width="1" height="1" fill="#f5b301"></rect><rect x="1" y="7" width="1" height="1" fill="#f5b301"></rect><rect x="2" y="7" width="1" height="1" fill="#f5b301"></rect><rect x="6" y="7" width="1" height="1" fill="#f5b301"></rect><rect x="7" y="7" width="1" height="1" fill="#f5b301"></rect><rect x="1" y="8" width="1" height="1" fill="#f5b301"></rect><rect x="7" y="8" width="1" height="1" fill="#f5b301"></rect></svg></button>
 <button class="stk" data-k="smile" aria-label="Смайлик" aria-pressed="false"><svg width="40" height="40" viewBox="0 0 8 8" shape-rendering="crispEdges" role="img" aria-label="пиксельный смайлик"><rect x="2" y="0" width="1" height="1" fill="#5a3b00"></rect><rect x="3" y="0" width="1" height="1" fill="#5a3b00"></rect><rect x="4" y="0" width="1" height="1" fill="#5a3b00"></rect><rect x="5" y="0" width="1" height="1" fill="#5a3b00"></rect><rect x="1" y="1" width="1" height="1" fill="#5a3b00"></rect><rect x="2" y="1" width="1" height="1" fill="#ffd23f"></rect><rect x="3" y="1" width="1" height="1" fill="#ffd23f"></rect><rect x="4" y="1" width="1" height="1" fill="#ffd23f"></rect><rect x="5" y="1" width="1" height="1" fill="#ffd23f"></rect><rect x="6" y="1" width="1" height="1" fill="#5a3b00"></rect><rect x="0" y="2" width="1" height="1" fill="#5a3b00"></rect><rect x="1" y="2" width="1" height="1" fill="#ffd23f"></rect><rect x="2" y="2" width="1" height="1" fill="#5a3b00"></rect><rect x="3" y="2" width="1" height="1" fill="#ffd23f"></rect><rect x="4" y="2" width="1" height="1" fill="#ffd23f"></rect><rect x="5" y="2" width="1" height="1" fill="#5a3b00"></rect><rect x="6" y="2" width="1" height="1" fill="#ffd23f"></rect><rect x="7" y="2" width="1" height="1" fill="#5a3b00"></rect><rect x="0" y="3" width="1" height="1" fill="#5a3b00"></rect><rect x="1" y="3" width="1" height="1" fill="#ffd23f"></rect><rect x="2" y="3" width="1" height="1" fill="#ffd23f"></rect><rect x="3" y="3" width="1" height="1" fill="#ffd23f"></rect><rect x="4" y="3" width="1" height="1" fill="#ffd23f"></rect><rect x="5" y="3" width="1" height="1" fill="#ffd23f"></rect><rect x="6" y="3" width="1" height="1" fill="#ffd23f"></rect><rect x="7" y="3" width="1" height="1" fill="#5a3b00"></rect><rect x="0" y="4" width="1" height="1" fill="#5a3b00"></rect><rect x="1" y="4" width="1" height="1" fill="#ffd23f"></rect><rect x="2" y="4" width="1" height="1" fill="#5a3b00"></rect><rect x="3" y="4" width="1" height="1" fill="#ffd23f"></rect><rect x="4" y="4" width="1" height="1" fill="#ffd23f"></rect><rect x="5" y="4" width="1" height="1" fill="#5a3b00"></rect><rect x="6" y="4" width="1" height="1" fill="#ffd23f"></rect><rect x="7" y="4" width="1" height="1" fill="#5a3b00"></rect><rect x="0" y="5" width="1" height="1" fill="#5a3b00"></rect><rect x="1" y="5" width="1" height="1" fill="#ffd23f"></rect><rect x="2" y="5" width="1" height="1" fill="#ffd23f"></rect><rect x="3" y="5" width="1" height="1" fill="#5a3b00"></rect><rect x="4" y="5" width="1" height="1" fill="#5a3b00"></rect><rect x="5" y="5" width="1" height="1" fill="#ffd23f"></rect><rect x="6" y="5" width="1" height="1" fill="#ffd23f"></rect><rect x="7" y="5" width="1" height="1" fill="#5a3b00"></rect><rect x="1" y="6" width="1" height="1" fill="#5a3b00"></rect><rect x="2" y="6" width="1" height="1" fill="#ffd23f"></rect><rect x="3" y="6" width="1" height="1" fill="#ffd23f"></rect><rect x="4" y="6" width="1" height="1" fill="#ffd23f"></rect><rect x="5" y="6" width="1" height="1" fill="#ffd23f"></rect><rect x="6" y="6" width="1" height="1" fill="#5a3b00"></rect><rect x="2" y="7" width="1" height="1" fill="#5a3b00"></rect><rect x="3" y="7" width="1" height="1" fill="#5a3b00"></rect><rect x="4" y="7" width="1" height="1" fill="#5a3b00"></rect><rect x="5" y="7" width="1" height="1" fill="#5a3b00"></rect></svg></button>
 <button class="stk" data-k="moon" aria-label="Луна" aria-pressed="false"><svg width="40" height="40" viewBox="0 0 8 8" shape-rendering="crispEdges" role="img" aria-label="пиксельная луна"><rect x="2" y="0" width="1" height="1" fill="#f2c94c"></rect><rect x="3" y="0" width="1" height="1" fill="#f2c94c"></rect><rect x="4" y="0" width="1" height="1" fill="#f2c94c"></rect><rect x="1" y="1" width="1" height="1" fill="#f2c94c"></rect><rect x="2" y="1" width="1" height="1" fill="#f2c94c"></rect><rect x="3" y="1" width="1" height="1" fill="#f2c94c"></rect><rect x="0" y="2" width="1" height="1" fill="#f2c94c"></rect><rect x="1" y="2" width="1" height="1" fill="#f2c94c"></rect><rect x="2" y="2" width="1" height="1" fill="#f2c94c"></rect><rect x="0" y="3" width="1" height="1" fill="#f2c94c"></rect><rect x="1" y="3" width="1" height="1" fill="#f2c94c"></rect><rect x="2" y="3" width="1" height="1" fill="#f2c94c"></rect><rect x="0" y="4" width="1" height="1" fill="#f2c94c"></rect><rect x="1" y="4" width="1" height="1" fill="#f2c94c"></rect><rect x="2" y="4" width="1" height="1" fill="#f2c94c"></rect><rect x="0" y="5" width="1" height="1" fill="#f2c94c"></rect><rect x="1" y="5" width="1" height="1" fill="#f2c94c"></rect><rect x="2" y="5" width="1" height="1" fill="#f2c94c"></rect><rect x="3" y="5" width="1" height="1" fill="#f2c94c"></rect><rect x="1" y="6" width="1" height="1" fill="#f2c94c"></rect><rect x="2" y="6" width="1" height="1" fill="#f2c94c"></rect><rect x="3" y="6" width="1" height="1" fill="#f2c94c"></rect><rect x="4" y="6" width="1" height="1" fill="#f2c94c"></rect><rect x="5" y="6" width="1" height="1" fill="#f2c94c"></rect><rect x="6" y="6" width="1" height="1" fill="#f2c94c"></rect><rect x="2" y="7" width="1" height="1" fill="#f2c94c"></rect><rect x="3" y="7" width="1" height="1" fill="#f2c94c"></rect><rect x="4" y="7" width="1" height="1" fill="#f2c94c"></rect><rect x="5" y="7" width="1" height="1" fill="#f2c94c"></rect></svg></button>
 </div>
-<div id="stickerNote" style="font-size:13px;color:#e6f3ff">Нажми на стикер.</div>
+<div id="stickerNote" style="font-size:13px;color:#e6e9ff">Нажми на стикер, и он полетит к коту внизу.</div>
 </section>
 
 <footer>
@@ -147,7 +215,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1
 <rect x="3" y="5" width="1" height="1" fill="#ff7eb6"/><rect x="5" y="5" width="1" height="1" fill="#ff7eb6"/><rect x="2" y="6" width="5" height="1" fill="#ff7eb6"/><rect x="3" y="7" width="3" height="1" fill="#ff7eb6"/><rect x="4" y="8" width="1" height="1" fill="#ff7eb6"/>
 </svg><span class="steam"><i></i><i></i><i></i></span></button>
 <div class="puddle" id="puddle"></div>
-<div class="cat" id="cat" hidden><div class="purr" id="purr"></div><div class="catimg"><svg viewBox="0 0 24 16" width="72" height="48" shape-rendering="crispEdges" aria-hidden="true"><g fill="#ff9f43"><rect x="8" y="7" width="12" height="5"/><rect x="9" y="8" width="2" height="4" fill="#ffe6c7"/><rect x="13" y="7" width="1" height="2" fill="#e0772a"/><rect x="16" y="7" width="1" height="2" fill="#e0772a"/><g class="tail"><rect x="19" y="8" width="2" height="2"/><rect x="20" y="5" width="2" height="3"/><rect x="21" y="3" width="2" height="2"/><rect x="22" y="3" width="1" height="1" fill="#ffe6c7"/><rect x="20" y="6" width="1" height="1" fill="#e0772a"/></g><g class="la"><rect x="9" y="12" width="2" height="3"/><rect x="15" y="12" width="2" height="3"/><rect x="9" y="14" width="2" height="1" fill="#ffe6c7"/><rect x="15" y="14" width="2" height="1" fill="#ffe6c7"/></g><g class="lb"><rect x="12" y="12" width="2" height="3"/><rect x="17" y="12" width="2" height="3"/><rect x="12" y="14" width="2" height="1" fill="#ffe6c7"/><rect x="17" y="14" width="2" height="1" fill="#ffe6c7"/></g><g class="head"><rect x="2" y="3" width="7" height="6"/><rect x="1" y="4" width="9" height="4"/><rect x="2" y="1" width="1" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="3" y="2" width="1" height="1" fill="#ff8fb8"/><rect x="7" y="2" width="1" height="1" fill="#ff8fb8"/><rect x="4" y="3" width="1" height="1" fill="#e0772a"/><rect x="6" y="3" width="1" height="1" fill="#e0772a"/><rect x="2" y="5" width="2" height="2" fill="#2a1a12"/><rect x="2" y="5" width="1" height="1" fill="#ffffff"/><rect x="6" y="5" width="2" height="2" fill="#2a1a12"/><rect x="6" y="5" width="1" height="1" fill="#ffffff"/><rect x="3" y="7" width="5" height="2" fill="#ffe6c7"/><rect x="5" y="7" width="1" height="1" fill="#ff8fb8"/><rect x="1" y="7" width="1" height="1" fill="#ffb3c8"/><rect x="9" y="7" width="1" height="1" fill="#ffb3c8"/><rect class="tongue" x="4" y="9" width="1" height="1" fill="#ff8fb8"/></g></g></svg></div></div>
+<div class="cat sleep" id="cat" role="button" tabindex="0" aria-label="Рыжий кот, можно погладить"><div class="purr" id="purr"></div><div class="catimg"><svg viewBox="0 0 24 16" width="72" height="48" shape-rendering="crispEdges" aria-hidden="true"><g fill="#ff9f43"><rect x="8" y="7" width="12" height="5"/><rect x="9" y="8" width="2" height="4" fill="#ffe6c7"/><rect x="13" y="7" width="1" height="2" fill="#e0772a"/><rect x="16" y="7" width="1" height="2" fill="#e0772a"/><g class="tail"><rect x="19" y="8" width="2" height="2"/><rect x="20" y="5" width="2" height="3"/><rect x="21" y="3" width="2" height="2"/><rect x="22" y="3" width="1" height="1" fill="#ffe6c7"/><rect x="20" y="6" width="1" height="1" fill="#e0772a"/></g><g class="la"><rect x="9" y="12" width="2" height="3"/><rect x="15" y="12" width="2" height="3"/><rect x="9" y="14" width="2" height="1" fill="#ffe6c7"/><rect x="15" y="14" width="2" height="1" fill="#ffe6c7"/></g><g class="lb"><rect x="12" y="12" width="2" height="3"/><rect x="17" y="12" width="2" height="3"/><rect x="12" y="14" width="2" height="1" fill="#ffe6c7"/><rect x="17" y="14" width="2" height="1" fill="#ffe6c7"/></g><g class="head"><rect x="2" y="3" width="7" height="6"/><rect x="1" y="4" width="9" height="4"/><rect x="2" y="1" width="1" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="3" y="2" width="1" height="1" fill="#ff8fb8"/><rect x="7" y="2" width="1" height="1" fill="#ff8fb8"/><rect x="4" y="3" width="1" height="1" fill="#e0772a"/><rect x="6" y="3" width="1" height="1" fill="#e0772a"/><g class="eyes"><rect x="2" y="5" width="2" height="2" fill="#2a1a12"/><rect x="2" y="5" width="1" height="1" fill="#ffffff"/><rect x="6" y="5" width="2" height="2" fill="#2a1a12"/><rect x="6" y="5" width="1" height="1" fill="#ffffff"/></g><g class="shut" fill="#2a1a12"><rect x="2" y="6" width="2" height="1"/><rect x="6" y="6" width="2" height="1"/></g><rect x="3" y="7" width="5" height="2" fill="#ffe6c7"/><rect x="5" y="7" width="1" height="1" fill="#ff8fb8"/><rect x="1" y="7" width="1" height="1" fill="#ffb3c8"/><rect x="9" y="7" width="1" height="1" fill="#ffb3c8"/><rect class="tongue" x="4" y="9" width="1" height="1" fill="#ff8fb8"/></g></g></svg></div></div>
 </section>
 <div class="toast" id="toast" hidden role="status"></div>
 </div>
@@ -184,11 +252,18 @@ var MOODS = [
   "Успевать всё не обязательно. Беречь себя обязательно.",
   "Метеоры сгорают за секунду, а ты светишься каждый раз, когда я смотрю на тебя 🙃"
 ];
-var STICKERS = {
-  heart: "Сердце: держи, это тебе. Без повода.",
-  star: "Звезда: компенсация за облачные Геминиды.",
-  smile: "Смайлик: улыбнись, ты почти всё сдала.",
-  moon: "Луна: пора спать, проекты подождут до утра."
+var LETTERS = [   // «Открой, когда…»: подпись на конверте и записка внутри
+  { when: "грустно", text: "Грустить можно, это пройдёт. Сделай себе чай, укутайся в плед и напиши мне, если захочется поболтать." },
+  { when: "устала", text: "Отложи всё на десять минут. Мир не рухнет, честно. Ты сегодня сделала больше, чем тебе кажется." },
+  { when: "скучно", text: "Нажми на кружку внизу страницы и погладь кота. Если не помогло, напиши мне, придумаем что-нибудь интересное." },
+  { when: "не спится", text: "Посчитай звёзды на этой странице. Шучу, их слишком много. Просто закрой глаза, завтра будет хороший день." },
+  { when: "всё хорошо", text: "Ура! Запомни этот момент. И расскажи мне, я люблю хорошие новости." }
+];
+var STICKERS = {   // что делает кот, когда ему прилетает стикер
+  heart: "Сердце коту: замурчал и растаял.",
+  star: "Звезда коту: прыгает и ловит её лапой.",
+  smile: "Смайлик коту: радостно виляет. Кажется, улыбается.",
+  moon: "Луна коту: намёк понял, спит."
 };
 // =========================================
 (function () {
@@ -242,17 +317,35 @@ var STICKERS = {
     this.textContent = raining ? "Остановить звездопад" : "Запустить звездопад";
   };
 
+  // Тема: «Ночное небо» или секретный «Закат 16-бит» (30 нажатий подряд на значок)
+  var setTheme = function (name) {
+    document.body.classList.toggle("sunset", name === "sunset");
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = name === "sunset" ? "#2b1055" : "#0b1026";
+    try { localStorage.setItem("theme", name); } catch (e) {}
+  };
+  try { if (localStorage.getItem("theme") === "sunset") setTheme("sunset"); } catch (e) {}
+  var streak = 0, lastS = 0;
+  $("flower").addEventListener("click", function () {
+    var n = Date.now(); streak = (n - lastS < 2000) ? streak + 1 : 1; lastS = n;
+    if (streak >= 30) {
+      streak = 0;
+      var sun = !document.body.classList.contains("sunset");
+      setTheme(sun ? "sunset" : "night");
+      var tt = $("toast"); tt.textContent = sun ? "Секретная тема: закат 🌅" : "Снова ночное небо 🌙"; tt.hidden = false;
+      setTimeout(function () { tt.hidden = true; }, 3000);
+    }
+  });
   var taps = 0, last = 0, fl = $("fl");
   $("flower").onclick = function () {
     var n = Date.now(); taps = (n - last < 1500) ? taps + 1 : 1; last = n;
-    fl.style.transform = "rotate(" + (taps * 72) + "deg)";
+    fl.style.transform = "rotate(" + (taps * -12) + "deg)";
     fl.classList.remove("pop"); void fl.offsetWidth; fl.classList.add("pop");
     fl.classList.toggle("glow", taps >= 3);
     if (taps >= 5) {
       taps = 0;
       setTimeout(function () { fl.style.transform = ""; fl.classList.remove("glow"); }, 700);
       $("secretText").textContent = SECRET; $("secret").hidden = false;
-      $("secret").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("secret").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   };
   // Тап по звёздному фону: вспышка звезды в месте нажатия
@@ -272,21 +365,59 @@ var STICKERS = {
     }
   });
 
-  // Кружка кофе: падает, кот лакает и мурчит, кофе тает, кот выталкивает новую кружку
+  // Кружка кофе и рыжий кот: кот спит справа, его можно погладить; кружка падает, кот лакает, выталкивает новую
   (function () {
-    var mug = $("mug"), pud = $("puddle"), cat = $("cat"), purr = $("purr"), floor = $("floor"), busy = false;
+    var mug = $("mug"), pud = $("puddle"), cat = $("cat"), purr = $("purr"), floor = $("floor"), busy = false, petT;
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var place = function (x, ms) { cat.style.transitionDuration = (ms || 0) + "ms"; cat.style.left = x + "px"; };
+    var home = function () { return Math.max(200, floor.clientWidth - 100); };
+    var sleep = function () { cat.className = "cat sleep"; purr.textContent = "z z z"; purr.classList.add("on"); };
+    place(home(), 0); sleep();
+    addEventListener("resize", function () { if (!busy) place(home(), 0); });
+    var hearts = function () {
+      var x = cat.offsetLeft + 10;
+      for (var i = 0; i < 4; i++) (function (i) {
+        setTimeout(function () {
+          var h = document.createElement("span"); h.className = "heart"; h.textContent = "\u2665";
+          h.style.left = (x + Math.random() * 40) + "px"; h.style.bottom = "62px";
+          h.style.setProperty("--dx", (Math.random() * 30 - 15) + "px");
+          floor.appendChild(h); setTimeout(function () { h.remove(); }, 1600);
+        }, i * 180);
+      })(i);
+    };
+    var pet = function () {
+      hearts();
+      if (busy) return;
+      clearTimeout(petT);
+      cat.className = "cat pet"; purr.textContent = "мрр"; purr.classList.add("on");
+      petT = setTimeout(function () { purr.textContent = "мррр"; }, 900);
+      petT = setTimeout(function () { if (!busy) sleep(); }, 2800);
+    };
+    cat.onclick = pet;
+    // Реакция кота на стикер
+    window.catReact = function (k) {
+      if (busy) return false;
+      clearTimeout(petT);
+      if (k === "heart") { pet(); return true; }
+      if (k === "moon") { sleep(); purr.textContent = "z z z"; return true; }
+      cat.className = "cat pet " + (k === "star" ? "jump" : "wiggle");
+      purr.textContent = k === "star" ? "мяу!" : "мрр :)"; purr.classList.add("on");
+      if (k === "star") hearts();
+      petT = setTimeout(function () { if (!busy) sleep(); }, 2800);
+      return true;
+    };
+    window.catBusy = function () { return busy; };
+    cat.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pet(); } };
     mug.onclick = function () {
-      if (busy) return; busy = true;
+      if (busy) return; busy = true; clearTimeout(petT);
       var W = floor.clientWidth, purrs = ["мрр", "мррр", "мрррр"], pi = 0, pt;
+      purr.classList.remove("on");
       mug.classList.add("tip");
       wait(350).then(function () {
         pud.classList.remove("gone"); pud.classList.add("wet");
-        cat.className = "cat walk"; place(W + 10, 0); cat.hidden = false;
-        return wait(900);
-      }).then(function () {
-        place(160, 3200); return wait(3200);
+        cat.className = "cat walk";
+        var ms = Math.max(900, (cat.offsetLeft - 160) * 9);
+        place(160, ms); return wait(ms + 100);
       }).then(function () {
         cat.className = "cat lap"; purr.classList.add("on");
         pt = setInterval(function () { purr.textContent = purrs[pi++ % purrs.length]; }, 700); purr.textContent = "мрр";
@@ -308,9 +439,36 @@ var STICKERS = {
       }).then(function () {
         cat.className = "cat walk"; place(-130, 900); return wait(950);
       }).then(function () {
-        cat.hidden = true; mug.classList.remove("cold"); busy = false;
+        cat.hidden = true; mug.classList.remove("cold");
+        place(floor.clientWidth + 10, 0); cat.hidden = false; return wait(50);
+      }).then(function () {
+        place(home(), 1500); return wait(1550);
+      }).then(function () {
+        sleep(); busy = false;
       });
     };
+  })();
+
+  // «Открой, когда…»: конверт открывается, внизу появляется записка
+  (function () {
+    var box = $("envs"), cur = -1;
+    LETTERS.forEach(function (l, i) {
+      var b = document.createElement("button");
+      b.className = "env"; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = '<svg viewBox="0 0 16 14" width="48" height="42" shape-rendering="crispEdges" aria-hidden="true"><g class="fo" fill="#ffc2df"><rect x="7" y="0" width="2" height="1"/><rect x="5" y="1" width="6" height="1"/><rect x="3" y="2" width="10" height="1"/><rect x="1" y="3" width="14" height="1"/></g><rect x="0" y="4" width="16" height="10" fill="#b99ad6"/><rect x="1" y="5" width="14" height="8" fill="#ffe3f3"/><g class="fc" fill="#ff7eb6"><rect x="1" y="5" width="2" height="1"/><rect x="3" y="6" width="2" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="7" y="8" width="2" height="1"/><rect x="9" y="7" width="2" height="1"/><rect x="11" y="6" width="2" height="1"/><rect x="13" y="5" width="2" height="1"/></g><rect class="fc" x="7" y="9" width="2" height="1" fill="#e0245e"/></svg><span></span>';
+      b.querySelector("span").textContent = "когда " + l.when;
+      b.onclick = function () {
+        var open = cur !== i; cur = open ? i : -1;
+        Array.prototype.forEach.call(box.children, function (x, j) { x.setAttribute("aria-pressed", j === cur ? "true" : "false"); });
+        $("letter").hidden = !open;
+        if (open) {
+          $("letterH").textContent = "Открой, когда " + l.when;
+          $("letterT").textContent = l.text;
+          var L = $("letter"); L.style.animation = "none"; void L.offsetWidth; L.style.animation = "";
+        }
+      };
+      box.appendChild(b);
+    });
   })();
 
   $("closeSecret").onclick = function () { $("secret").hidden = true; };
@@ -325,8 +483,22 @@ var STICKERS = {
   var btns = document.querySelectorAll(".stk");
   Array.prototype.forEach.call(btns, function (b) {
     b.onclick = function () {
+      var k = b.getAttribute("data-k");
       Array.prototype.forEach.call(btns, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      $("stickerNote").textContent = STICKERS[b.getAttribute("data-k")];
+      if (window.catBusy && window.catBusy()) { $("stickerNote").textContent = "Кот сейчас занят кофе. Попробуй через пару секунд."; return; }
+      $("stickerNote").textContent = STICKERS[k];
+      // стикер летит к коту
+      $("floor").scrollIntoView({ behavior: "smooth", block: "end" });
+      setTimeout(function () {
+        var s = b.querySelector("svg").getBoundingClientRect(), c = $("cat").getBoundingClientRect();
+        var f = b.querySelector("svg").cloneNode(true);
+        f.classList.add("fly");
+        f.style.left = s.left + "px"; f.style.top = s.top + "px"; f.style.width = s.width + "px"; f.style.height = s.height + "px";
+        document.body.appendChild(f);
+        void f.getBoundingClientRect();
+        f.style.transform = "translate(" + (c.left + c.width / 2 - s.left - s.width / 2) + "px," + (c.top - 10 - s.top - s.height / 2) + "px) scale(.5) rotate(360deg)";
+        setTimeout(function () { f.remove(); if (window.catReact) window.catReact(k); }, 750);
+      }, 650);
     };
   });
 
