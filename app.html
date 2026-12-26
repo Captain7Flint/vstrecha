@@ -352,7 +352,7 @@ var TIMERS = [   // таймеры в одном блоке: дата ДД.ММ;
   { label: "До дня рождения интересного человека", date: "18.02", done: "У интересного человека сегодня день рождения!" }
 ];
 var STATUS = "";      // строка под заголовком, например "Статус: сдаю проекты, но улыбаюсь". Пусто: скрыта
-var SECRET = "Ты нашла секрет. Значит, ты замечаешь мелочи, и это одна из причин, почему ты такая интересная девушка 🙃";
+var SECRET = "Ты нашла секрет. Значит, ты замечаешь мелочи, а это редкое умение. 🙃";
 var STAR_WISH = "Ты зажгла 10 звёзд. Одно желание засчитано, исполняет Макс.";  // через 10 тапов по звёздам; пусто — без сообщения
 var MOODS = [
   "Дедлайн страшный, пока не начнёшь. Потом это просто задача.",
@@ -385,12 +385,13 @@ var LETTERS = [   // «Открой, когда…»: подпись на кон
 ];
 var SONG = {   // секретная песня: открывается стикерами в правильном порядке
   title: "Arctic Monkeys — I Wanna Be Yours",
-  note: "Эту песню я слушаю чаще, чем признаюсь, и каждый раз думаю о тебе. Включи её при мне, когда будешь готова. Объяснять ничего не придётся. 😌",
+  note: "Одна из моих любимых песен. Включай, когда хочется чего-то спокойного. 🎧",
   link: "https://tidal.com/track/22248429/u"   // ссылка на песню (YouTube, Spotify и т.п.); пусто — кнопки «Слушать» нет
 };
 var SONG_CODE = ["heart", "star", "moon", "smile"];   // порядок стикеров
+var SONG_ON = false;   // false — пасхалка с песней спрятана (долгое нажатие на кота ничего не делает), счётчик остаётся из 6
 var NY_TEXT = "Саша, с Новым годом! Пусть этот год будет тёплым, как этот уголок, и интересным, как ты: с вкусным кофе по утрам, спокойными вечерами и людьми, рядом с которыми легко. Пусть всё задуманное получается, на любимое хватает времени, а мечты сбываются чуть быстрее, чем ты успеваешь их загадать. ✨";
-var NY_PS = "P.S. Очень надеюсь, что это последний Новый год, который мы встречаем не вместе. 🙃";
+var NY_PS = "";   // P.S. под поздравлением; пусто — не показывается
 var NY_DEMO = false;   // только для показа: отсчёт 15 секунд. На сайте: 31.12 отсчёт на весь экран, полночь: фейерверк, потом поздравление; 1.01 на весь экран; 2–7.01 карточка
 var STICKERS = {   // что делает кот, когда ему прилетает стикер
   heart: "Сердце коту: замурчал и растаял.",
@@ -531,6 +532,7 @@ var STICKERS = {   // что делает кот, когда ему прилет
     cat.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     cat.addEventListener("pointerdown", function () {
       longDone = false; clearTimeout(longT);
+      if (!SONG_ON) return;
       longT = setTimeout(function () { longDone = true; climb(); }, 650);
     });
     ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { cat.addEventListener(ev, function () { clearTimeout(longT); }); });
@@ -643,7 +645,7 @@ var STICKERS = {   // что делает кот, когда ему прилет
     var COLS = ["#f3d58a", "#ff9aa8", "#8fd3c7", "#ffffff", "#b39ddb", "#ff6b6b"], fwT = null, clockT = null;
     var full = $("nyFull"), p = function (n) { return (n < 10 ? "0" : "") + n; };
     Array.prototype.forEach.call(document.querySelectorAll(".nyTextT"), function (el) { el.textContent = NY_TEXT; });
-    Array.prototype.forEach.call(document.querySelectorAll(".nyPsT"), function (el) { el.textContent = NY_PS; });
+    Array.prototype.forEach.call(document.querySelectorAll(".nyPsT"), function (el) { el.textContent = NY_PS; el.hidden = !NY_PS; });
     for (var i = 0; i < 46; i++) {
       var f = document.createElement("i");
       f.style.left = Math.random() * 100 + "%"; f.style.animationDuration = 6 + Math.random() * 7 + "s";
